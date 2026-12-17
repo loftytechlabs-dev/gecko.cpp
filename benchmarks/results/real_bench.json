@@ -1,0 +1,212 @@
+{
+  "timestamp": "2026-12-17T03:54:04Z",
+  "gecko_benchmarks": [
+    {
+      "engine": "gecko",
+      "model": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "device": "cpu",
+      "model_load_ms": 88.31,
+      "rss_mb": 336.9,
+      "kv_cache_kb": 184320.0,
+      "gpu_cached_weight_mb": 0.0,
+      "gpu_ops": 0,
+      "cpu_fallback_ops": 21944,
+      "ttft_ms": {
+        "min": 129.035,
+        "median": 131.019,
+        "p95": 131.708,
+        "max": 131.708
+      },
+      "prefill_tps": {
+        "min": 274.127,
+        "median": 275.592,
+        "p95": 279.823,
+        "max": 279.823
+      },
+      "decode_tps": {
+        "min": 72.637,
+        "median": 72.659,
+        "p95": 72.924,
+        "max": 72.924
+      },
+      "total_latency_ms": {
+        "min": 569.201,
+        "median": 570.138,
+        "p95": 571.042,
+        "max": 571.042
+      }
+    },
+    {
+      "engine": "gecko",
+      "model": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "device": "metal",
+      "model_load_ms": 104.28,
+      "rss_mb": 474.4,
+      "kv_cache_kb": 184320.0,
+      "gpu_cached_weight_mb": 136.3,
+      "gpu_ops": 21944,
+      "cpu_fallback_ops": 0,
+      "ttft_ms": {
+        "min": 380.626,
+        "median": 442.039,
+        "p95": 495.137,
+        "max": 495.137
+      },
+      "prefill_tps": {
+        "min": 72.791,
+        "median": 81.53,
+        "p95": 94.754,
+        "max": 94.754
+      },
+      "decode_tps": {
+        "min": 17.478,
+        "median": 17.542,
+        "p95": 18.142,
+        "max": 18.142
+      },
+      "total_latency_ms": {
+        "min": 2204.15,
+        "median": 2205.4,
+        "p95": 2325.41,
+        "max": 2325.41
+      }
+    },
+    {
+      "engine": "gecko",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "device": "cpu",
+      "model_load_ms": 190.91,
+      "rss_mb": 1206.8,
+      "kv_cache_kb": 229376.0,
+      "gpu_cached_weight_mb": 0.0,
+      "gpu_ops": 0,
+      "cpu_fallback_ops": 20488,
+      "ttft_ms": {
+        "min": 1535.66,
+        "median": 1601.06,
+        "p95": 1751.13,
+        "max": 1751.13
+      },
+      "prefill_tps": {
+        "min": 18.288,
+        "median": 20.003,
+        "p95": 20.854,
+        "max": 20.854
+      },
+      "decode_tps": {
+        "min": 11.711,
+        "median": 11.866,
+        "p95": 12.846,
+        "max": 12.846
+      },
+      "total_latency_ms": {
+        "min": 4090.75,
+        "median": 4266.97,
+        "p95": 4446.55,
+        "max": 4446.55
+      }
+    },
+    {
+      "engine": "gecko",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "device": "metal",
+      "model_load_ms": 176.71,
+      "rss_mb": 2145.2,
+      "kv_cache_kb": 229376.0,
+      "gpu_cached_weight_mb": 934.4,
+      "gpu_ops": 20488,
+      "cpu_fallback_ops": 0,
+      "ttft_ms": {
+        "min": 1547.24,
+        "median": 1566.29,
+        "p95": 1579.12,
+        "max": 1579.12
+      },
+      "prefill_tps": {
+        "min": 20.283,
+        "median": 20.449,
+        "p95": 20.709,
+        "max": 20.709
+      },
+      "decode_tps": {
+        "min": 8.611,
+        "median": 9.455,
+        "p95": 9.918,
+        "max": 9.918
+      },
+      "total_latency_ms": {
+        "min": 4791.3,
+        "median": 4962.25,
+        "p95": 5261.28,
+        "max": 5261.28
+      }
+    }
+  ],
+  "llama_cpp_baselines": [
+    {
+      "engine": "llama.cpp",
+      "model": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "device": "cpu",
+      "prefill_tps": 203.79,
+      "decode_tps": 111.76
+    },
+    {
+      "engine": "llama.cpp",
+      "model": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "device": "metal",
+      "prefill_tps": 245.89,
+      "decode_tps": 112.83
+    },
+    {
+      "engine": "llama.cpp",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "device": "cpu",
+      "prefill_tps": 62.59,
+      "decode_tps": 17.74
+    },
+    {
+      "engine": "llama.cpp",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "device": "metal",
+      "prefill_tps": 79.97,
+      "decode_tps": 16.74
+    }
+  ],
+  "capability_checks": [
+    {
+      "name": "short_prompt",
+      "passed": true,
+      "sample": "SQL SELECT * retrieves all columns from a table."
+    },
+    {
+      "name": "structured_json_generation",
+      "passed": true,
+      "sample": "```json\n{\n  \"table\": \"example_table\",\n  \"limit\": 5\n}\n```"
+    },
+    {
+      "name": "code_generation",
+      "passed": true,
+      "sample": "```python\ndef sum_list(nums):\n    return sum(nums)\n```"
+    },
+    {
+      "name": "multilingual_generation",
+      "passed": true,
+      "sample": "Good morning in French is \"Bonjour matin\" and in Spanish is \"Buenos d\u00edas\"."
+    },
+    {
+      "name": "long_context_650tok_prefill",
+      "passed": true,
+      "sample": "1 FROM t_5;\n-- Count rows in t_6:\nSELECT 1 FROM t_6;\n-- Count"
+    },
+    {
+      "name": "sse_streaming",
+      "passed": true,
+      "sample": "17 SSE token chunks received"
+    },
+    {
+      "name": "concurrent_inference_requests",
+      "passed": true,
+      "sample": "errors=[]"
+    }
+  ]
+}

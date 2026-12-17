@@ -1,0 +1,9 @@
+engine,model,device,prefill_median_tps,decode_median_tps,ttft_median_ms,load_ms,rss_mb,gpu_cached_mb
+gecko,SmolLM2-135M-Instruct-Q8_0.gguf,cpu,275.592,72.659,131.019,88.31,336.9,0.0
+gecko,SmolLM2-135M-Instruct-Q8_0.gguf,metal,81.53,17.542,442.039,104.28,474.4,136.3
+gecko,qwen2.5-coder-1.5b-instruct-q4_k_m.gguf,cpu,20.003,11.866,1601.06,190.91,1206.8,0.0
+gecko,qwen2.5-coder-1.5b-instruct-q4_k_m.gguf,metal,20.449,9.455,1566.29,176.71,2145.2,934.4
+llama.cpp,SmolLM2-135M-Instruct-Q8_0.gguf,cpu,203.79,111.76,,,,
+llama.cpp,SmolLM2-135M-Instruct-Q8_0.gguf,metal,245.89,112.83,,,,
+llama.cpp,qwen2.5-coder-1.5b-instruct-q4_k_m.gguf,cpu,62.59,17.74,,,,
+llama.cpp,qwen2.5-coder-1.5b-instruct-q4_k_m.gguf,metal,79.97,16.74,,,,

@@ -1,0 +1,2367 @@
+{
+  "timestamp": "2026-12-17T03:50:00Z",
+  "models": [
+    {
+      "model": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "model_path": "/Users/akhilesh/.geckoql/models/SmolLM2-135M-Instruct-Q8_0.gguf",
+      "tokenization": [
+        {
+          "name": "english_math",
+          "exact_match": true,
+          "gecko_count": 8,
+          "llama_count": 8,
+          "gecko_ids": [
+            1780,
+            314,
+            216,
+            34,
+            1232,
+            216,
+            34,
+            47
+          ],
+          "llama_ids": [
+            1780,
+            314,
+            216,
+            34,
+            1232,
+            216,
+            34,
+            47
+          ]
+        },
+        {
+          "name": "sql_join",
+          "exact_match": true,
+          "gecko_count": 62,
+          "llama_count": 62,
+          "gecko_ids": [
+            23428,
+            326,
+            30,
+            311,
+            28,
+            3214,
+            23330,
+            24,
+            95,
+            30,
+            311,
+            25,
+            11131,
+            2719,
+            18451,
+            3629,
+            326,
+            450,
+            9434,
+            68,
+            33910,
+            2113,
+            9112,
+            263,
+            11464,
+            263,
+            30,
+            4093,
+            79,
+            311,
+            446,
+            326,
+            30,
+            311,
+            28531,
+            263,
+            30,
+            18654,
+            10888,
+            216,
+            41,
+            41,
+            30,
+            37,
+            32,
+            44516,
+            11957,
+            18172,
+            326,
+            30,
+            311,
+            7982,
+            29738,
+            18172,
+            2719,
+            422,
+            23110,
+            35873,
+            216,
+            33,
+            32,
+            43
+          ],
+          "llama_ids": [
+            23428,
+            326,
+            30,
+            311,
+            28,
+            3214,
+            23330,
+            24,
+            95,
+            30,
+            311,
+            25,
+            11131,
+            2719,
+            18451,
+            3629,
+            326,
+            450,
+            9434,
+            68,
+            33910,
+            2113,
+            9112,
+            263,
+            11464,
+            263,
+            30,
+            4093,
+            79,
+            311,
+            446,
+            326,
+            30,
+            311,
+            28531,
+            263,
+            30,
+            18654,
+            10888,
+            216,
+            41,
+            41,
+            30,
+            37,
+            32,
+            44516,
+            11957,
+            18172,
+            326,
+            30,
+            311,
+            7982,
+            29738,
+            18172,
+            2719,
+            422,
+            23110,
+            35873,
+            216,
+            33,
+            32,
+            43
+          ]
+        },
+        {
+          "name": "digits_punct",
+          "exact_match": true,
+          "gecko_count": 39,
+          "llama_count": 39,
+          "gecko_ids": [
+            22977,
+            907,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            32,
+            3499,
+            1885,
+            36,
+            28,
+            34,
+            41,
+            41,
+            30,
+            41,
+            37,
+            365,
+            34,
+            32,
+            34,
+            37,
+            29,
+            33,
+            34,
+            29,
+            35,
+            33,
+            25,
+            4722,
+            1232,
+            36,
+            34,
+            21
+          ],
+          "llama_ids": [
+            22977,
+            907,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            32,
+            3499,
+            1885,
+            36,
+            28,
+            34,
+            41,
+            41,
+            30,
+            41,
+            37,
+            365,
+            34,
+            32,
+            34,
+            37,
+            29,
+            33,
+            34,
+            29,
+            35,
+            33,
+            25,
+            4722,
+            1232,
+            36,
+            34,
+            21
+          ]
+        },
+        {
+          "name": "json_code",
+          "exact_match": true,
+          "gecko_count": 36,
+          "llama_count": 36,
+          "gecko_ids": [
+            39428,
+            8433,
+            1799,
+            476,
+            23428,
+            1672,
+            18451,
+            3723,
+            1002,
+            476,
+            16665,
+            1799,
+            216,
+            37,
+            28,
+            476,
+            2231,
+            1799,
+            2629,
+            109,
+            198,
+            1604,
+            29856,
+            24,
+            104,
+            42,
+            464,
+            25,
+            4722,
+            464,
+            42,
+            1003,
+            1792,
+            1672,
+            216,
+            34
+          ],
+          "llama_ids": [
+            39428,
+            8433,
+            1799,
+            476,
+            23428,
+            1672,
+            18451,
+            3723,
+            1002,
+            476,
+            16665,
+            1799,
+            216,
+            37,
+            28,
+            476,
+            2231,
+            1799,
+            2629,
+            109,
+            198,
+            1604,
+            29856,
+            24,
+            104,
+            42,
+            464,
+            25,
+            4722,
+            464,
+            42,
+            1003,
+            1792,
+            1672,
+            216,
+            34
+          ]
+        },
+        {
+          "name": "multilingual_utf8",
+          "exact_match": true,
+          "gecko_count": 49,
+          "llama_count": 49,
+          "gecko_ids": [
+            66,
+            2756,
+            5422,
+            2756,
+            37366,
+            15486,
+            46494,
+            1841,
+            17097,
+            241,
+            115,
+            40993,
+            179,
+            120,
+            248,
+            11100,
+            224,
+            10391,
+            134,
+            11100,
+            226,
+            35226,
+            18601,
+            247,
+            129,
+            182,
+            116,
+            222,
+            18451,
+            35792,
+            128,
+            250,
+            181,
+            125,
+            247,
+            28531,
+            35792,
+            133,
+            226,
+            183,
+            239,
+            111,
+            2986,
+            216,
+            33,
+            32,
+            32,
+            32,
+            43
+          ],
+          "llama_ids": [
+            66,
+            2756,
+            5422,
+            2756,
+            37366,
+            15486,
+            46494,
+            1841,
+            17097,
+            241,
+            115,
+            40993,
+            179,
+            120,
+            248,
+            11100,
+            224,
+            10391,
+            134,
+            11100,
+            226,
+            35226,
+            18601,
+            247,
+            129,
+            182,
+            116,
+            222,
+            18451,
+            35792,
+            128,
+            250,
+            181,
+            125,
+            247,
+            28531,
+            35792,
+            133,
+            226,
+            183,
+            239,
+            111,
+            2986,
+            216,
+            33,
+            32,
+            32,
+            32,
+            43
+          ]
+        },
+        {
+          "name": "chatml_math",
+          "exact_match": true,
+          "gecko_count": 17,
+          "llama_count": 17,
+          "gecko_ids": [
+            1,
+            4093,
+            198,
+            1780,
+            314,
+            216,
+            34,
+            1232,
+            216,
+            34,
+            47,
+            2,
+            198,
+            1,
+            520,
+            9531,
+            198
+          ],
+          "llama_ids": [
+            1,
+            4093,
+            198,
+            1780,
+            314,
+            216,
+            34,
+            1232,
+            216,
+            34,
+            47,
+            2,
+            198,
+            1,
+            520,
+            9531,
+            198
+          ]
+        },
+        {
+          "name": "chatml_sql",
+          "exact_match": true,
+          "gecko_count": 20,
+          "llama_count": 20,
+          "gecko_ids": [
+            1,
+            4093,
+            198,
+            19161,
+            15142,
+            288,
+            2702,
+            1466,
+            216,
+            37,
+            3629,
+            411,
+            6581,
+            30,
+            2,
+            198,
+            1,
+            520,
+            9531,
+            198
+          ],
+          "llama_ids": [
+            1,
+            4093,
+            198,
+            19161,
+            15142,
+            288,
+            2702,
+            1466,
+            216,
+            37,
+            3629,
+            411,
+            6581,
+            30,
+            2,
+            198,
+            1,
+            520,
+            9531,
+            198
+          ]
+        },
+        {
+          "name": "chatml_json",
+          "exact_match": true,
+          "gecko_count": 23,
+          "llama_count": 23,
+          "gecko_ids": [
+            1,
+            4093,
+            198,
+            14362,
+            3993,
+            20110,
+            351,
+            8889,
+            3252,
+            284,
+            3673,
+            327,
+            1466,
+            216,
+            37,
+            9112,
+            30,
+            2,
+            198,
+            1,
+            520,
+            9531,
+            198
+          ],
+          "llama_ids": [
+            1,
+            4093,
+            198,
+            14362,
+            3993,
+            20110,
+            351,
+            8889,
+            3252,
+            284,
+            3673,
+            327,
+            1466,
+            216,
+            37,
+            9112,
+            30,
+            2,
+            198,
+            1,
+            520,
+            9531,
+            198
+          ]
+        }
+      ],
+      "logits": [
+        {
+          "name": "english_math",
+          "llama_top1": {
+            "id": 2,
+            "tok_str": "",
+            "prob": 0.7365401960639949
+          },
+          "llama_top5": [
+            {
+              "id": 2,
+              "tok_str": "",
+              "prob": 0.7365401960639949
+            },
+            {
+              "id": 198,
+              "tok_str": "\n",
+              "prob": 0.07105128137692118
+            },
+            {
+              "id": 216,
+              "tok_str": " ",
+              "prob": 0.024454504721096917
+            },
+            {
+              "id": 339,
+              "tok_str": " I",
+              "prob": 0.020314216718351853
+            },
+            {
+              "id": 378,
+              "tok_str": " The",
+              "prob": 0.012422782779737167
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 2,
+            "piece": "",
+            "logit": 23.98415,
+            "logprob": -0.298444,
+            "prob": 0.7419718
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 2,
+              "piece": "",
+              "logit": 23.98415,
+              "logprob": -0.298444,
+              "prob": 0.7419718
+            },
+            {
+              "id": 198,
+              "piece": "\n",
+              "logit": 21.59616,
+              "logprob": -2.686429,
+              "prob": 0.06812376
+            },
+            {
+              "id": 216,
+              "piece": " ",
+              "logit": 20.52234,
+              "logprob": -3.760255,
+              "prob": 0.0232778
+            },
+            {
+              "id": 339,
+              "piece": " I",
+              "logit": 20.40385,
+              "logprob": -3.878743,
+              "prob": 0.02067679
+            },
+            {
+              "id": 378,
+              "piece": " The",
+              "logit": 19.84952,
+              "logprob": -4.43307,
+              "prob": 0.01187796
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.007347467428207466,
+          "gecko_metal_top1": {
+            "id": 2,
+            "piece": "",
+            "logit": 23.98415,
+            "logprob": -0.2984432,
+            "prob": 0.7419725
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 49152,
+            "max_abs_diff": 1.33514404296875e-05,
+            "mean_abs_diff": 2.273567588417791e-06,
+            "cosine_similarity": 0.9999999999998094,
+            "top1_match": true,
+            "gpu_ops": 211,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "sql_join",
+          "llama_top1": {
+            "id": 198,
+            "tok_str": "\n",
+            "prob": 0.6835861252029471
+          },
+          "llama_top5": [
+            {
+              "id": 198,
+              "tok_str": "\n",
+              "prob": 0.6835861252029471
+            },
+            {
+              "id": 18,
+              "tok_str": "\"",
+              "prob": 0.022311110880860033
+            },
+            {
+              "id": 216,
+              "tok_str": " ",
+              "prob": 0.02191361294331454
+            },
+            {
+              "id": 1116,
+              "tok_str": "\n\n",
+              "prob": 0.015850365464104847
+            },
+            {
+              "id": 3717,
+              "tok_str": " \n",
+              "prob": 0.014619151559770734
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 198,
+            "piece": "\n",
+            "logit": 23.1946,
+            "logprob": -0.3655363,
+            "prob": 0.6938245
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 198,
+              "piece": "\n",
+              "logit": 23.1946,
+              "logprob": -0.3655363,
+              "prob": 0.6938245
+            },
+            {
+              "id": 18,
+              "piece": "\"",
+              "logit": 19.78139,
+              "logprob": -3.778746,
+              "prob": 0.02285132
+            },
+            {
+              "id": 216,
+              "piece": " ",
+              "logit": 19.69876,
+              "logprob": -3.861378,
+              "prob": 0.02103898
+            },
+            {
+              "id": 1116,
+              "piece": "\n\n",
+              "logit": 19.36007,
+              "logprob": -4.200066,
+              "prob": 0.01499458
+            },
+            {
+              "id": 3717,
+              "piece": " \n",
+              "logit": 19.25979,
+              "logprob": -4.300349,
+              "prob": 0.01356383
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.014866324607086256,
+          "gecko_metal_top1": {
+            "id": 198,
+            "piece": "\n",
+            "logit": 23.1946,
+            "logprob": -0.3655371,
+            "prob": 0.6938239
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 49152,
+            "max_abs_diff": 1.7642974853515625e-05,
+            "mean_abs_diff": 2.8904087230330333e-06,
+            "cosine_similarity": 0.9999999999997488,
+            "top1_match": true,
+            "gpu_ops": 211,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "digits_punct",
+          "llama_top1": {
+            "id": 2081,
+            "tok_str": " increase",
+            "prob": 0.10475095978763523
+          },
+          "llama_top5": [
+            {
+              "id": 2081,
+              "tok_str": " increase",
+              "prob": 0.10475095978763523
+            },
+            {
+              "id": 282,
+              "tok_str": " of",
+              "prob": 0.08689909095384522
+            },
+            {
+              "id": 14629,
+              "tok_str": " discount",
+              "prob": 0.06841086934498111
+            },
+            {
+              "id": 6594,
+              "tok_str": " AP",
+              "prob": 0.0631190442585619
+            },
+            {
+              "id": 767,
+              "tok_str": " off",
+              "prob": 0.04572583473602567
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 2081,
+            "piece": " increase",
+            "logit": 18.58442,
+            "logprob": -2.252721,
+            "prob": 0.1051128
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 2081,
+              "piece": " increase",
+              "logit": 18.58442,
+              "logprob": -2.252721,
+              "prob": 0.1051128
+            },
+            {
+              "id": 282,
+              "piece": " of",
+              "logit": 18.45689,
+              "logprob": -2.380242,
+              "prob": 0.09252815
+            },
+            {
+              "id": 14629,
+              "piece": " discount",
+              "logit": 18.22778,
+              "logprob": -2.609353,
+              "prob": 0.07358213
+            },
+            {
+              "id": 6594,
+              "piece": " AP",
+              "logit": 18.08993,
+              "logprob": -2.747205,
+              "prob": 0.06410681
+            },
+            {
+              "id": 767,
+              "piece": " off",
+              "logit": 17.69064,
+              "logprob": -3.146501,
+              "prob": 0.04300235
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.0034485575714109373,
+          "gecko_metal_top1": {
+            "id": 2081,
+            "piece": " increase",
+            "logit": 18.58442,
+            "logprob": -2.252721,
+            "prob": 0.1051128
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 49152,
+            "max_abs_diff": 1.2874603271484375e-05,
+            "mean_abs_diff": 2.1922696760157123e-06,
+            "cosine_similarity": 0.9999999999997587,
+            "top1_match": true,
+            "gpu_ops": 211,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "json_code",
+          "llama_top1": {
+            "id": 198,
+            "tok_str": "\n",
+            "prob": 0.7584277976847209
+          },
+          "llama_top5": [
+            {
+              "id": 198,
+              "tok_str": "\n",
+              "prob": 0.7584277976847209
+            },
+            {
+              "id": 1232,
+              "tok_str": " +",
+              "prob": 0.048114241486386745
+            },
+            {
+              "id": 216,
+              "tok_str": " ",
+              "prob": 0.0390102790812268
+            },
+            {
+              "id": 43,
+              "tok_str": ";",
+              "prob": 0.03231487554630516
+            },
+            {
+              "id": 32,
+              "tok_str": "0",
+              "prob": 0.023230032972206507
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 198,
+            "piece": "\n",
+            "logit": 31.18317,
+            "logprob": -0.2901192,
+            "prob": 0.7481744
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 198,
+              "piece": "\n",
+              "logit": 31.18317,
+              "logprob": -0.2901192,
+              "prob": 0.7481744
+            },
+            {
+              "id": 1232,
+              "piece": " +",
+              "logit": 28.43628,
+              "logprob": -3.03701,
+              "prob": 0.04797812
+            },
+            {
+              "id": 216,
+              "piece": " ",
+              "logit": 28.33199,
+              "logprob": -3.1413,
+              "prob": 0.04322656
+            },
+            {
+              "id": 43,
+              "piece": ";",
+              "logit": 28.10317,
+              "logprob": -3.370113,
+              "prob": 0.03438574
+            },
+            {
+              "id": 32,
+              "piece": "0",
+              "logit": 27.80725,
+              "logprob": -3.666039,
+              "prob": 0.02557759
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.01361152435226437,
+          "gecko_metal_top1": {
+            "id": 198,
+            "piece": "\n",
+            "logit": 31.18316,
+            "logprob": -0.2901203,
+            "prob": 0.7481736
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 49152,
+            "max_abs_diff": 1.621246337890625e-05,
+            "mean_abs_diff": 2.8866537225743136e-06,
+            "cosine_similarity": 0.999999999999909,
+            "top1_match": true,
+            "gpu_ops": 211,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "chatml_math",
+          "llama_top1": {
+            "id": 2068,
+            "tok_str": "To",
+            "prob": 0.40609434199974553
+          },
+          "llama_top5": [
+            {
+              "id": 2068,
+              "tok_str": "To",
+              "prob": 0.40609434199974553
+            },
+            {
+              "id": 504,
+              "tok_str": "The",
+              "prob": 0.1422206496028483
+            },
+            {
+              "id": 34,
+              "tok_str": "2",
+              "prob": 0.07769035605300727
+            },
+            {
+              "id": 2427,
+              "tok_str": "When",
+              "prob": 0.056177921623623325
+            },
+            {
+              "id": 10345,
+              "tok_str": "Two",
+              "prob": 0.05607172844387572
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 2068,
+            "piece": "To",
+            "logit": 34.32019,
+            "logprob": -0.8599985,
+            "prob": 0.4231627
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 2068,
+              "piece": "To",
+              "logit": 34.32019,
+              "logprob": -0.8599985,
+              "prob": 0.4231627
+            },
+            {
+              "id": 504,
+              "piece": "The",
+              "logit": 33.02924,
+              "logprob": -2.150949,
+              "prob": 0.1163736
+            },
+            {
+              "id": 34,
+              "piece": "2",
+              "logit": 32.59119,
+              "logprob": -2.588995,
+              "prob": 0.07509549
+            },
+            {
+              "id": 2427,
+              "piece": "When",
+              "logit": 32.36241,
+              "logprob": -2.817781,
+              "prob": 0.05973834
+            },
+            {
+              "id": 788,
+              "piece": "In",
+              "logit": 32.23852,
+              "logprob": -2.941671,
+              "prob": 0.05277746
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.04117127691650391,
+          "gecko_metal_top1": {
+            "id": 2068,
+            "piece": "To",
+            "logit": 34.32019,
+            "logprob": -0.8599956,
+            "prob": 0.4231639
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 49152,
+            "max_abs_diff": 1.6689300537109375e-05,
+            "mean_abs_diff": 2.6842390070669353e-06,
+            "cosine_similarity": 0.9999999999999091,
+            "top1_match": true,
+            "gpu_ops": 211,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "chatml_sql",
+          "llama_top1": {
+            "id": 4590,
+            "tok_str": "Here",
+            "prob": 0.29637594052731586
+          },
+          "llama_top5": [
+            {
+              "id": 4590,
+              "tok_str": "Here",
+              "prob": 0.29637594052731586
+            },
+            {
+              "id": 3725,
+              "tok_str": "```",
+              "prob": 0.26857888737141183
+            },
+            {
+              "id": 2683,
+              "tok_str": "You",
+              "prob": 0.17758956839688714
+            },
+            {
+              "id": 23428,
+              "tok_str": "SELECT",
+              "prob": 0.08348114273550533
+            },
+            {
+              "id": 2068,
+              "tok_str": "To",
+              "prob": 0.04020318677992293
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 4590,
+            "piece": "Here",
+            "logit": 31.78486,
+            "logprob": -1.179967,
+            "prob": 0.3072888
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 4590,
+              "piece": "Here",
+              "logit": 31.78486,
+              "logprob": -1.179967,
+              "prob": 0.3072888
+            },
+            {
+              "id": 3725,
+              "piece": "```",
+              "logit": 31.51853,
+              "logprob": -1.446302,
+              "prob": 0.2354394
+            },
+            {
+              "id": 2683,
+              "piece": "You",
+              "logit": 31.31846,
+              "logprob": -1.646366,
+              "prob": 0.1927492
+            },
+            {
+              "id": 23428,
+              "piece": "SELECT",
+              "logit": 30.31583,
+              "logprob": -2.648998,
+              "prob": 0.07072206
+            },
+            {
+              "id": 2068,
+              "piece": "To",
+              "logit": 29.92934,
+              "logprob": -3.035488,
+              "prob": 0.04805123
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.03615956116485597,
+          "gecko_metal_top1": {
+            "id": 4590,
+            "piece": "Here",
+            "logit": 31.78487,
+            "logprob": -1.179963,
+            "prob": 0.3072901
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 49152,
+            "max_abs_diff": 1.9550323486328125e-05,
+            "mean_abs_diff": 3.5328775993548334e-06,
+            "cosine_similarity": 0.9999999999998986,
+            "top1_match": true,
+            "gpu_ops": 211,
+            "cpu_fallback_ops": 0
+          }
+        }
+      ],
+      "greedy_generation": [
+        {
+          "name": "smol_math",
+          "label": "What is 2 + 2?",
+          "max_tokens": 24,
+          "exact_cpu_vs_llama": true,
+          "exact_cpu_vs_metal": true,
+          "common_prefix_chars_cpu_llama": 87,
+          "llama_text": "To find the sum of 2 and 2, we can use the formula for the sum of an arithmetic series:",
+          "gecko_cpu_text": "To find the sum of 2 and 2, we can use the formula for the sum of an arithmetic series:",
+          "gecko_metal_text": "To find the sum of 2 and 2, we can use the formula for the sum of an arithmetic series:"
+        },
+        {
+          "name": "sql_top5",
+          "label": "SQL top 5",
+          "max_tokens": 32,
+          "exact_cpu_vs_llama": false,
+          "exact_cpu_vs_metal": true,
+          "common_prefix_chars_cpu_llama": 44,
+          "llama_text": "Here's a SQL query to select top 5 users by score:\n\n```sql\nSELECT *\nFROM users\nWHERE score >= 5;",
+          "gecko_cpu_text": "Here's a SQL query to select top 5 users by their score:\n\n```sql\nSELECT *\nFROM users\nWHERE score > 5",
+          "gecko_metal_text": "Here's a SQL query to select top 5 users by their score:\n\n```sql\nSELECT *\nFROM users\nWHERE score > 5"
+        },
+        {
+          "name": "json_struct",
+          "label": "JSON struct",
+          "max_tokens": 24,
+          "exact_cpu_vs_llama": true,
+          "exact_cpu_vs_metal": true,
+          "common_prefix_chars_cpu_llama": 85,
+          "llama_text": "Here's how you can implement this function:\n\n```python\nimport json\n\ndef get_json_from",
+          "gecko_cpu_text": "Here's how you can implement this function:\n\n```python\nimport json\n\ndef get_json_from",
+          "gecko_metal_text": "Here's how you can implement this function:\n\n```python\nimport json\n\ndef get_json_from"
+        },
+        {
+          "name": "code_py",
+          "label": "Python code",
+          "max_tokens": 24,
+          "exact_cpu_vs_llama": false,
+          "exact_cpu_vs_metal": true,
+          "common_prefix_chars_cpu_llama": 7,
+          "llama_text": "Here's how you can implement this function:\n\n```python\ndef add(a, b):\n    return a",
+          "gecko_cpu_text": "Here's a Python function that adds two numbers:\n\n```python\ndef add(a, b):\n    return",
+          "gecko_metal_text": "Here's a Python function that adds two numbers:\n\n```python\ndef add(a, b):\n    return"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "model_path": "/Users/akhilesh/.geckoql/models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "tokenization": [
+        {
+          "name": "english_math",
+          "exact_match": true,
+          "gecko_count": 8,
+          "llama_count": 8,
+          "gecko_ids": [
+            3838,
+            374,
+            220,
+            17,
+            488,
+            220,
+            17,
+            30
+          ],
+          "llama_ids": [
+            3838,
+            374,
+            220,
+            17,
+            488,
+            220,
+            17,
+            30
+          ]
+        },
+        {
+          "name": "sql_join",
+          "exact_match": true,
+          "gecko_count": 47,
+          "llama_count": 47,
+          "gecko_ids": [
+            4858,
+            575,
+            1764,
+            11,
+            23989,
+            10108,
+            1764,
+            8,
+            5752,
+            2790,
+            4295,
+            3847,
+            575,
+            21920,
+            13069,
+            10163,
+            297,
+            6197,
+            297,
+            3324,
+            842,
+            284,
+            575,
+            1764,
+            5288,
+            297,
+            25276,
+            2604,
+            220,
+            24,
+            24,
+            13,
+            20,
+            15,
+            26870,
+            7710,
+            575,
+            1764,
+            15520,
+            7710,
+            2790,
+            16089,
+            10376,
+            220,
+            16,
+            15,
+            26
+          ],
+          "llama_ids": [
+            4858,
+            575,
+            1764,
+            11,
+            23989,
+            10108,
+            1764,
+            8,
+            5752,
+            2790,
+            4295,
+            3847,
+            575,
+            21920,
+            13069,
+            10163,
+            297,
+            6197,
+            297,
+            3324,
+            842,
+            284,
+            575,
+            1764,
+            5288,
+            297,
+            25276,
+            2604,
+            220,
+            24,
+            24,
+            13,
+            20,
+            15,
+            26870,
+            7710,
+            575,
+            1764,
+            15520,
+            7710,
+            2790,
+            16089,
+            10376,
+            220,
+            16,
+            15,
+            26
+          ]
+        },
+        {
+          "name": "digits_punct",
+          "exact_match": true,
+          "gecko_count": 39,
+          "llama_count": 39,
+          "gecko_ids": [
+            4431,
+            671,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            15,
+            7049,
+            400,
+            19,
+            11,
+            17,
+            24,
+            24,
+            13,
+            24,
+            20,
+            320,
+            17,
+            15,
+            17,
+            20,
+            12,
+            16,
+            17,
+            12,
+            18,
+            16,
+            8,
+            1464,
+            488,
+            19,
+            17,
+            4
+          ],
+          "llama_ids": [
+            4431,
+            671,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            15,
+            7049,
+            400,
+            19,
+            11,
+            17,
+            24,
+            24,
+            13,
+            24,
+            20,
+            320,
+            17,
+            15,
+            17,
+            20,
+            12,
+            16,
+            17,
+            12,
+            18,
+            16,
+            8,
+            1464,
+            488,
+            19,
+            17,
+            4
+          ]
+        },
+        {
+          "name": "json_code",
+          "exact_match": true,
+          "gecko_count": 34,
+          "llama_count": 34,
+          "gecko_ids": [
+            4913,
+            1631,
+            788,
+            330,
+            4858,
+            353,
+            4295,
+            3589,
+            497,
+            330,
+            9506,
+            788,
+            220,
+            20,
+            11,
+            330,
+            562,
+            788,
+            830,
+            532,
+            750,
+            15229,
+            2075,
+            25,
+            526,
+            8,
+            1464,
+            526,
+            25,
+            470,
+            856,
+            353,
+            220,
+            17
+          ],
+          "llama_ids": [
+            4913,
+            1631,
+            788,
+            330,
+            4858,
+            353,
+            4295,
+            3589,
+            497,
+            330,
+            9506,
+            788,
+            220,
+            20,
+            11,
+            330,
+            562,
+            788,
+            830,
+            532,
+            750,
+            15229,
+            2075,
+            25,
+            526,
+            8,
+            1464,
+            526,
+            25,
+            470,
+            856,
+            353,
+            220,
+            17
+          ]
+        },
+        {
+          "name": "multilingual_utf8",
+          "exact_match": true,
+          "gecko_count": 26,
+          "llama_count": 26,
+          "gecko_ids": [
+            84836,
+            1242,
+            963,
+            51950,
+            94880,
+            586,
+            1959,
+            75402,
+            21894,
+            102819,
+            140592,
+            19094,
+            86034,
+            4295,
+            138501,
+            5288,
+            40771,
+            230,
+            132652,
+            861,
+            220,
+            16,
+            15,
+            15,
+            15,
+            26
+          ],
+          "llama_ids": [
+            84836,
+            1242,
+            963,
+            51950,
+            94880,
+            586,
+            1959,
+            75402,
+            21894,
+            102819,
+            140592,
+            19094,
+            86034,
+            4295,
+            138501,
+            5288,
+            40771,
+            230,
+            132652,
+            861,
+            220,
+            16,
+            15,
+            15,
+            15,
+            26
+          ]
+        },
+        {
+          "name": "chatml_math",
+          "exact_match": true,
+          "gecko_count": 16,
+          "llama_count": 16,
+          "gecko_ids": [
+            151644,
+            872,
+            198,
+            3838,
+            374,
+            220,
+            17,
+            488,
+            220,
+            17,
+            30,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "llama_ids": [
+            151644,
+            872,
+            198,
+            3838,
+            374,
+            220,
+            17,
+            488,
+            220,
+            17,
+            30,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ]
+        },
+        {
+          "name": "chatml_sql",
+          "exact_match": true,
+          "gecko_count": 19,
+          "llama_count": 19,
+          "gecko_ids": [
+            151644,
+            872,
+            198,
+            7985,
+            7870,
+            311,
+            3293,
+            1909,
+            220,
+            20,
+            3847,
+            553,
+            5456,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "llama_ids": [
+            151644,
+            872,
+            198,
+            7985,
+            7870,
+            311,
+            3293,
+            1909,
+            220,
+            20,
+            3847,
+            553,
+            5456,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ]
+        },
+        {
+          "name": "chatml_json",
+          "exact_match": true,
+          "gecko_count": 22,
+          "llama_count": 22,
+          "gecko_ids": [
+            151644,
+            872,
+            198,
+            5598,
+            2697,
+            4718,
+            448,
+            6894,
+            1965,
+            323,
+            3930,
+            369,
+            1909,
+            220,
+            20,
+            10163,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "llama_ids": [
+            151644,
+            872,
+            198,
+            5598,
+            2697,
+            4718,
+            448,
+            6894,
+            1965,
+            323,
+            3930,
+            369,
+            1909,
+            220,
+            20,
+            10163,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ]
+        }
+      ],
+      "logits": [
+        {
+          "name": "english_math",
+          "llama_top1": {
+            "id": 2014,
+            "tok_str": " To",
+            "prob": 0.3844521690964646
+          },
+          "llama_top5": [
+            {
+              "id": 2014,
+              "tok_str": " To",
+              "prob": 0.3844521690964646
+            },
+            {
+              "id": 576,
+              "tok_str": " The",
+              "prob": 0.13023168433981322
+            },
+            {
+              "id": 220,
+              "tok_str": " ",
+              "prob": 0.10681920300992516
+            },
+            {
+              "id": 6771,
+              "tok_str": " Let",
+              "prob": 0.059217759270443295
+            },
+            {
+              "id": 3555,
+              "tok_str": " What",
+              "prob": 0.047684471875732576
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 2014,
+            "piece": " To",
+            "logit": 14.13348,
+            "logprob": -0.9795455,
+            "prob": 0.3754817
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 2014,
+              "piece": " To",
+              "logit": 14.13348,
+              "logprob": -0.9795455,
+              "prob": 0.3754817
+            },
+            {
+              "id": 576,
+              "piece": " The",
+              "logit": 13.11608,
+              "logprob": -1.996949,
+              "prob": 0.1357488
+            },
+            {
+              "id": 220,
+              "piece": " ",
+              "logit": 12.90124,
+              "logprob": -2.211787,
+              "prob": 0.1095048
+            },
+            {
+              "id": 6771,
+              "piece": " Let",
+              "logit": 12.32064,
+              "logprob": -2.792386,
+              "prob": 0.06127484
+            },
+            {
+              "id": 3555,
+              "piece": " What",
+              "logit": 12.03064,
+              "logprob": -3.082391,
+              "prob": 0.04584951
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.02360960455703731,
+          "gecko_metal_top1": {
+            "id": 2014,
+            "piece": " To",
+            "logit": 14.13348,
+            "logprob": -0.9795454,
+            "prob": 0.3754818
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 151936,
+            "max_abs_diff": 8.821487426757812e-06,
+            "mean_abs_diff": 1.482139924023548e-06,
+            "cosine_similarity": 0.9999999999997548,
+            "top1_match": true,
+            "gpu_ops": 197,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "sql_join",
+          "llama_top1": {
+            "id": 4710,
+            "tok_str": " \n\n",
+            "prob": 0.21129717336826256
+          },
+          "llama_top5": [
+            {
+              "id": 4710,
+              "tok_str": " \n\n",
+              "prob": 0.21129717336826256
+            },
+            {
+              "id": 9902,
+              "tok_str": " ``",
+              "prob": 0.19300646921539752
+            },
+            {
+              "id": 54275,
+              "tok_str": " ```",
+              "prob": 0.1473988109437193
+            },
+            {
+              "id": 13874,
+              "tok_str": "``",
+              "prob": 0.12024959252220997
+            },
+            {
+              "id": 41233,
+              "tok_str": " ```\n",
+              "prob": 0.11813830018548657
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 4710,
+            "piece": " \n\n",
+            "logit": 13.88479,
+            "logprob": -1.566953,
+            "prob": 0.2086801
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 4710,
+              "piece": " \n\n",
+              "logit": 13.88479,
+              "logprob": -1.566953,
+              "prob": 0.2086801
+            },
+            {
+              "id": 9902,
+              "piece": " ``",
+              "logit": 13.76128,
+              "logprob": -1.690462,
+              "prob": 0.1844342
+            },
+            {
+              "id": 54275,
+              "piece": " ```",
+              "logit": 13.5035,
+              "logprob": -1.948243,
+              "prob": 0.1425242
+            },
+            {
+              "id": 13874,
+              "piece": "``",
+              "logit": 13.38102,
+              "logprob": -2.070725,
+              "prob": 0.1260944
+            },
+            {
+              "id": 41233,
+              "piece": " ```\n",
+              "logit": 13.33348,
+              "logprob": -2.118263,
+              "prob": 0.1202403
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.012463268211364786,
+          "gecko_metal_top1": {
+            "id": 4710,
+            "piece": " \n\n",
+            "logit": 13.88479,
+            "logprob": -1.566953,
+            "prob": 0.20868
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 151936,
+            "max_abs_diff": 1.2874603271484375e-05,
+            "mean_abs_diff": 1.8081939347476371e-06,
+            "cosine_similarity": 0.9999999999997478,
+            "top1_match": true,
+            "gpu_ops": 197,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "digits_punct",
+          "llama_top1": {
+            "id": 1464,
+            "tok_str": " ->",
+            "prob": 0.2219703217803726
+          },
+          "llama_top5": [
+            {
+              "id": 1464,
+              "tok_str": " ->",
+              "prob": 0.2219703217803726
+            },
+            {
+              "id": 320,
+              "tok_str": " (",
+              "prob": 0.12318848741282025
+            },
+            {
+              "id": 5263,
+              "tok_str": " increase",
+              "prob": 0.04168388496705581
+            },
+            {
+              "id": 315,
+              "tok_str": " of",
+              "prob": 0.03877761919915698
+            },
+            {
+              "id": 2734,
+              "tok_str": " interest",
+              "prob": 0.03867682866565564
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 1464,
+            "piece": " ->",
+            "logit": 12.51721,
+            "logprob": -1.529092,
+            "prob": 0.2167324
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 1464,
+              "piece": " ->",
+              "logit": 12.51721,
+              "logprob": -1.529092,
+              "prob": 0.2167324
+            },
+            {
+              "id": 320,
+              "piece": " (",
+              "logit": 11.99909,
+              "logprob": -2.047209,
+              "prob": 0.1290948
+            },
+            {
+              "id": 5263,
+              "piece": " increase",
+              "logit": 10.84834,
+              "logprob": -3.197965,
+              "prob": 0.04084522
+            },
+            {
+              "id": 315,
+              "piece": " of",
+              "logit": 10.79402,
+              "logprob": -3.25228,
+              "prob": 0.0386859
+            },
+            {
+              "id": 2734,
+              "piece": " interest",
+              "logit": 10.76879,
+              "logprob": -3.277508,
+              "prob": 0.03772216
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.02388040827941884,
+          "gecko_metal_top1": {
+            "id": 1464,
+            "piece": " ->",
+            "logit": 12.51721,
+            "logprob": -1.529091,
+            "prob": 0.2167326
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 151936,
+            "max_abs_diff": 1.049041748046875e-05,
+            "mean_abs_diff": 1.6469283758179081e-06,
+            "cosine_similarity": 0.9999999999997659,
+            "top1_match": true,
+            "gpu_ops": 197,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "json_code",
+          "llama_top1": {
+            "id": 198,
+            "tok_str": "\n",
+            "prob": 0.70248401298143
+          },
+          "llama_top5": [
+            {
+              "id": 198,
+              "tok_str": "\n",
+              "prob": 0.70248401298143
+            },
+            {
+              "id": 271,
+              "tok_str": "\n\n",
+              "prob": 0.22754174950472525
+            },
+            {
+              "id": 488,
+              "tok_str": " +",
+              "prob": 0.019137222581129876
+            },
+            {
+              "id": 707,
+              "tok_str": " def",
+              "prob": 0.019056215502076142
+            },
+            {
+              "id": 1406,
+              "tok_str": "\n\n\n",
+              "prob": 0.008898548686238714
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 198,
+            "piece": "\n",
+            "logit": 16.89025,
+            "logprob": -0.3431901,
+            "prob": 0.7095033
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 198,
+              "piece": "\n",
+              "logit": 16.89025,
+              "logprob": -0.3431901,
+              "prob": 0.7095033
+            },
+            {
+              "id": 271,
+              "piece": "\n\n",
+              "logit": 15.72085,
+              "logprob": -1.512587,
+              "prob": 0.2203391
+            },
+            {
+              "id": 707,
+              "piece": " def",
+              "logit": 13.35577,
+              "logprob": -3.877663,
+              "prob": 0.02069915
+            },
+            {
+              "id": 488,
+              "piece": " +",
+              "logit": 13.23526,
+              "logprob": -3.998174,
+              "prob": 0.01834912
+            },
+            {
+              "id": 1406,
+              "piece": "\n\n\n",
+              "logit": 12.43029,
+              "logprob": -4.803142,
+              "prob": 0.008203926
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.009942535354995785,
+          "gecko_metal_top1": {
+            "id": 198,
+            "piece": "\n",
+            "logit": 16.89025,
+            "logprob": -0.3431906,
+            "prob": 0.709503
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 151936,
+            "max_abs_diff": 9.5367431640625e-06,
+            "mean_abs_diff": 1.4560138845746916e-06,
+            "cosine_similarity": 0.999999999999792,
+            "top1_match": true,
+            "gpu_ops": 197,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "chatml_math",
+          "llama_top1": {
+            "id": 17,
+            "tok_str": "2",
+            "prob": 0.7162080936727742
+          },
+          "llama_top5": [
+            {
+              "id": 17,
+              "tok_str": "2",
+              "prob": 0.7162080936727742
+            },
+            {
+              "id": 785,
+              "tok_str": "The",
+              "prob": 0.2063977800998114
+            },
+            {
+              "id": 19,
+              "tok_str": "4",
+              "prob": 0.05184068856043158
+            },
+            {
+              "id": 11613,
+              "tok_str": "Two",
+              "prob": 0.006972332019957594
+            },
+            {
+              "id": 18,
+              "tok_str": "3",
+              "prob": 0.0038896759947589154
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 17,
+            "piece": "2",
+            "logit": 19.12282,
+            "logprob": -0.3370675,
+            "prob": 0.7138607
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 17,
+              "piece": "2",
+              "logit": 19.12282,
+              "logprob": -0.3370675,
+              "prob": 0.7138607
+            },
+            {
+              "id": 785,
+              "piece": "The",
+              "logit": 17.87837,
+              "logprob": -1.581515,
+              "prob": 0.2056632
+            },
+            {
+              "id": 19,
+              "piece": "4",
+              "logit": 16.56408,
+              "logprob": -2.895812,
+              "prob": 0.05525415
+            },
+            {
+              "id": 11613,
+              "piece": "Two",
+              "logit": 14.35146,
+              "logprob": -5.108427,
+              "prob": 0.006045586
+            },
+            {
+              "id": 18,
+              "piece": "3",
+              "logit": 13.96008,
+              "logprob": -5.499803,
+              "prob": 0.004087575
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.00328297937393196,
+          "gecko_metal_top1": {
+            "id": 17,
+            "piece": "2",
+            "logit": 19.12282,
+            "logprob": -0.3370663,
+            "prob": 0.7138615
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 151936,
+            "max_abs_diff": 1.1444091796875e-05,
+            "mean_abs_diff": 1.3056213627714283e-06,
+            "cosine_similarity": 0.999999999999844,
+            "top1_match": true,
+            "gpu_ops": 197,
+            "cpu_fallback_ops": 0
+          }
+        },
+        {
+          "name": "chatml_sql",
+          "llama_top1": {
+            "id": 5615,
+            "tok_str": "Ass",
+            "prob": 0.5383357900209644
+          },
+          "llama_top5": [
+            {
+              "id": 5615,
+              "tok_str": "Ass",
+              "prob": 0.5383357900209644
+            },
+            {
+              "id": 1249,
+              "tok_str": "To",
+              "prob": 0.11429085366155216
+            },
+            {
+              "id": 8420,
+              "tok_str": "Here",
+              "prob": 0.0728695894458761
+            },
+            {
+              "id": 2610,
+              "tok_str": "You",
+              "prob": 0.07275541371498784
+            },
+            {
+              "id": 785,
+              "tok_str": "The",
+              "prob": 0.04201173722552843
+            }
+          ],
+          "gecko_cpu_top1": {
+            "id": 5615,
+            "piece": "Ass",
+            "logit": 18.20033,
+            "logprob": -0.6405474,
+            "prob": 0.5270039
+          },
+          "gecko_cpu_top5": [
+            {
+              "id": 5615,
+              "piece": "Ass",
+              "logit": 18.20033,
+              "logprob": -0.6405474,
+              "prob": 0.5270039
+            },
+            {
+              "id": 1249,
+              "piece": "To",
+              "logit": 16.689,
+              "logprob": -2.151877,
+              "prob": 0.1162657
+            },
+            {
+              "id": 2610,
+              "piece": "You",
+              "logit": 16.29919,
+              "logprob": -2.541688,
+              "prob": 0.07873342
+            },
+            {
+              "id": 8420,
+              "piece": "Here",
+              "logit": 16.21409,
+              "logprob": -2.626786,
+              "prob": 0.0723105
+            },
+            {
+              "id": 785,
+              "piece": "The",
+              "logit": 15.61201,
+              "logprob": -3.228871,
+              "prob": 0.03960219
+            }
+          ],
+          "top1_matches_llama_cpu": true,
+          "top1_logprob_abs_diff_cpu_llama": 0.021274631502532837,
+          "gecko_metal_top1": {
+            "id": 5615,
+            "piece": "Ass",
+            "logit": 18.20033,
+            "logprob": -0.6405478,
+            "prob": 0.5270037
+          },
+          "cpu_vs_metal": {
+            "vocab_compared": 151936,
+            "max_abs_diff": 8.344650268554688e-06,
+            "mean_abs_diff": 1.318785591365093e-06,
+            "cosine_similarity": 0.9999999999998165,
+            "top1_match": true,
+            "gpu_ops": 197,
+            "cpu_fallback_ops": 0
+          }
+        }
+      ],
+      "greedy_generation": [
+        {
+          "name": "smol_math",
+          "label": "What is 2 + 2?",
+          "max_tokens": 24,
+          "exact_cpu_vs_llama": true,
+          "exact_cpu_vs_metal": true,
+          "common_prefix_chars_cpu_llama": 15,
+          "llama_text": "2 + 2 equals 4.",
+          "gecko_cpu_text": "2 + 2 equals 4.",
+          "gecko_metal_text": "2 + 2 equals 4."
+        },
+        {
+          "name": "sql_top5",
+          "label": "SQL top 5",
+          "max_tokens": 32,
+          "exact_cpu_vs_llama": true,
+          "exact_cpu_vs_metal": true,
+          "common_prefix_chars_cpu_llama": 129,
+          "llama_text": "Assuming you have a table named \"users\" with columns \"id\", \"name\", and \"score\", you can use the following SQL query to select the",
+          "gecko_cpu_text": "Assuming you have a table named \"users\" with columns \"id\", \"name\", and \"score\", you can use the following SQL query to select the",
+          "gecko_metal_text": "Assuming you have a table named \"users\" with columns \"id\", \"name\", and \"score\", you can use the following SQL query to select the"
+        },
+        {
+          "name": "json_struct",
+          "label": "JSON struct",
+          "max_tokens": 24,
+          "exact_cpu_vs_llama": true,
+          "exact_cpu_vs_metal": true,
+          "common_prefix_chars_cpu_llama": 51,
+          "llama_text": "```json\n{\n  \"action\": \"fetch\",\n  \"limit\": 100\n}\n```",
+          "gecko_cpu_text": "```json\n{\n  \"action\": \"fetch\",\n  \"limit\": 100\n}\n```",
+          "gecko_metal_text": "```json\n{\n  \"action\": \"fetch\",\n  \"limit\": 100\n}\n```"
+        },
+        {
+          "name": "code_py",
+          "label": "Python code",
+          "max_tokens": 24,
+          "exact_cpu_vs_llama": true,
+          "exact_cpu_vs_metal": true,
+          "common_prefix_chars_cpu_llama": 45,
+          "llama_text": "```python\ndef add(a, b):\n    return a + b\n```",
+          "gecko_cpu_text": "```python\ndef add(a, b):\n    return a + b\n```",
+          "gecko_metal_text": "```python\ndef add(a, b):\n    return a + b\n```"
+        }
+      ]
+    }
+  ]
+}
