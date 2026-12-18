@@ -286,10 +286,19 @@ void GeckoHttpServer::stop() {
 }
 
 void GeckoHttpServer::accept_loop() {
+  const int listening_fd = listen_fd_;
   while (running_.load()) {
+    fd_set readable;
+    FD_ZERO(&readable);
+    FD_SET(listening_fd, &readable);
+    timeval timeout{};
+    timeout.tv_usec = 200000;
+    const int ready = ::select(listening_fd + 1, &readable, nullptr, nullptr, &timeout);
+    if (!running_.load()) break;
+    if (ready <= 0) continue;
     sockaddr_in cli{};
     socklen_t clen = sizeof(cli);
-    int cfd = static_cast<int>(::accept(listen_fd_, reinterpret_cast<sockaddr*>(&cli), &clen));
+    int cfd = static_cast<int>(::accept(listening_fd, reinterpret_cast<sockaddr*>(&cli), &clen));
     if (cfd < 0) {
       if (!running_.load()) break;
       continue;
