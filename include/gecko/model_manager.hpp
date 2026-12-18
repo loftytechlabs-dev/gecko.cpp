@@ -46,6 +46,7 @@ private:
   std::string storage_dir_;
   std::string db_path_;
   void* sqlite_db_ = nullptr;
+  std::vector<ModelRecord> fallback_models_;
   mutable std::mutex db_mutex_;
   void init_db();
 };

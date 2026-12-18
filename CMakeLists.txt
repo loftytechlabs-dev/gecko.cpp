@@ -58,6 +58,7 @@ endif()
 
 add_library(gecko SHARED ${GECKO_SOURCES})
 add_library(gecko_static STATIC ${GECKO_SOURCES})
+set_target_properties(gecko_static PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 foreach(tgt gecko gecko_static)
   target_include_directories(${tgt}
@@ -137,6 +138,7 @@ if(GECKO_BUILD_SERVER AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/server/server.cpp"
   target_link_libraries(gecko_http PUBLIC gecko_static Threads::Threads)
   if(WIN32)
     target_link_libraries(gecko_http PRIVATE ws2_32)
+    target_compile_definitions(gecko_http PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
   endif()
 endif()
 
@@ -180,6 +182,13 @@ if(GECKO_BUILD_TESTS)
   foreach(test_file ${GECKO_TEST_FILES})
     get_filename_component(test_name ${test_file} NAME_WE)
     add_executable(${test_name} ${test_file})
+    # The integration tests use assert() for checks with side effects. Keep
+    # those checks active when CI builds the Release configuration.
+    if(MSVC)
+      target_compile_options(${test_name} PRIVATE /UNDEBUG)
+    else()
+      target_compile_options(${test_name} PRIVATE -UNDEBUG)
+    endif()
     target_link_libraries(${test_name} PRIVATE gecko_static)
     if(TARGET gecko_http)
       target_link_libraries(${test_name} PRIVATE gecko_http)

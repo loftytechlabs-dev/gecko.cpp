@@ -188,7 +188,7 @@ void write_raw_bytes(const std::string& path, const std::vector<uint8_t>& bytes)
 int main() {
   using namespace gecko;
 
-  const std::string dir = "/tmp/gecko_stress_tests";
+  const std::string dir = (std::filesystem::temp_directory_path() / "gecko_stress_tests").string();
   std::filesystem::create_directories(dir);
 
   // 1. Invalid & corrupted GGUF handling

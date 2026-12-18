@@ -3,6 +3,7 @@
 #include "gecko/scheduler.hpp"
 #include "gecko/transformer.hpp"
 
+#include <algorithm>
 #include <array>
 #include <chrono>
 #include <cstdio>
@@ -220,6 +221,12 @@ Expected<ModelRecord> ModelManager::register_local_gguf(const std::string& path)
     }
   }
 #endif
+  if (!sqlite_db_) {
+    auto existing = std::find_if(fallback_models_.begin(), fallback_models_.end(),
+                                 [&](const ModelRecord& model) { return model.path == rec.path; });
+    if (existing != fallback_models_.end()) *existing = rec;
+    else fallback_models_.push_back(rec);
+  }
   return rec;
 }
 
@@ -245,36 +252,38 @@ std::vector<ModelRecord> ModelManager::list_models() const {
   std::lock_guard<std::mutex> lock(db_mutex_);
   std::vector<ModelRecord> out;
 #if defined(GECKO_HAS_SQLITE3) && GECKO_HAS_SQLITE3
-  if (!sqlite_db_) return out;
-  const char* sql =
+  if (sqlite_db_) {
+    const char* sql =
       "SELECT id,name,path,architecture,quantization,license,file_size_bytes,total_params,context_length,sha256,added_at,last_used_at "
       "FROM models ORDER BY last_used_at DESC, added_at DESC;";
-  sqlite3_stmt* stmt = nullptr;
-  if (sqlite3_prepare_v2(static_cast<sqlite3*>(sqlite_db_), sql, -1, &stmt, nullptr) == SQLITE_OK) {
-    while (sqlite3_step(stmt) == SQLITE_ROW) {
-      ModelRecord r;
-      auto col_s = [&](int idx) -> std::string {
-        const unsigned char* t = sqlite3_column_text(stmt, idx);
-        return t ? reinterpret_cast<const char*>(t) : "";
-      };
-      r.id = col_s(0);
-      r.name = col_s(1);
-      r.path = col_s(2);
-      r.architecture = col_s(3);
-      r.quantization = col_s(4);
-      r.license = col_s(5);
-      r.file_size_bytes = static_cast<uint64_t>(sqlite3_column_int64(stmt, 6));
-      r.total_params = static_cast<uint64_t>(sqlite3_column_int64(stmt, 7));
-      r.context_length = static_cast<uint32_t>(sqlite3_column_int(stmt, 8));
-      r.sha256 = col_s(9);
-      r.added_at = sqlite3_column_int64(stmt, 10);
-      r.last_used_at = sqlite3_column_int64(stmt, 11);
-      r.architecture_supported = (ArchitectureRegistry::instance().find(r.architecture) != nullptr);
-      out.push_back(std::move(r));
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(static_cast<sqlite3*>(sqlite_db_), sql, -1, &stmt, nullptr) == SQLITE_OK) {
+      while (sqlite3_step(stmt) == SQLITE_ROW) {
+        ModelRecord r;
+        auto col_s = [&](int idx) -> std::string {
+          const unsigned char* t = sqlite3_column_text(stmt, idx);
+          return t ? reinterpret_cast<const char*>(t) : "";
+        };
+        r.id = col_s(0);
+        r.name = col_s(1);
+        r.path = col_s(2);
+        r.architecture = col_s(3);
+        r.quantization = col_s(4);
+        r.license = col_s(5);
+        r.file_size_bytes = static_cast<uint64_t>(sqlite3_column_int64(stmt, 6));
+        r.total_params = static_cast<uint64_t>(sqlite3_column_int64(stmt, 7));
+        r.context_length = static_cast<uint32_t>(sqlite3_column_int(stmt, 8));
+        r.sha256 = col_s(9);
+        r.added_at = sqlite3_column_int64(stmt, 10);
+        r.last_used_at = sqlite3_column_int64(stmt, 11);
+        r.architecture_supported = (ArchitectureRegistry::instance().find(r.architecture) != nullptr);
+        out.push_back(std::move(r));
+      }
+      sqlite3_finalize(stmt);
     }
-    sqlite3_finalize(stmt);
   }
 #endif
+  if (!sqlite_db_) out = fallback_models_;
   return out;
 }
 
@@ -301,6 +310,14 @@ Status ModelManager::delete_model(const std::string& id, bool remove_file) {
       }
     }
 #endif
+    if (!sqlite_db_) {
+      auto it = std::find_if(fallback_models_.begin(), fallback_models_.end(),
+                             [&](const ModelRecord& model) { return model.id == id; });
+      if (it != fallback_models_.end()) {
+        path_to_del = it->path;
+        fallback_models_.erase(it);
+      }
+    }
   }
   if (remove_file && !path_to_del.empty()) {
     std::error_code ec;
@@ -324,6 +341,11 @@ Status ModelManager::mark_used(const std::string& id) {
     }
   }
 #endif
+  if (!sqlite_db_) {
+    auto it = std::find_if(fallback_models_.begin(), fallback_models_.end(),
+                           [&](const ModelRecord& model) { return model.id == id; });
+    if (it != fallback_models_.end()) it->last_used_at = unix_now_ms();
+  }
   return Status::Ok();
 }
 

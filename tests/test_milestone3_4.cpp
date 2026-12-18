@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -178,7 +179,7 @@ void write_tiny_qwen2_gguf(const std::string& path, const std::string& arch = "q
 int main() {
   using namespace gecko;
 
-  const std::string model_path = "/tmp/gecko_m3_qwen2.gguf";
+  const std::string model_path = (std::filesystem::temp_directory_path() / "gecko_m3_qwen2.gguf").string();
   write_tiny_qwen2_gguf(model_path, "qwen2");
 
   // 1. Load tiny quantized Qwen2 model
@@ -228,7 +229,7 @@ int main() {
   assert(gen == "SELECT * FROM users;\n");
 
   // 5. Unsupported architecture rejection
-  const std::string bad_arch_path = "/tmp/gecko_m3_unsupported.gguf";
+  const std::string bad_arch_path = (std::filesystem::temp_directory_path() / "gecko_m3_unsupported.gguf").string();
   write_tiny_qwen2_gguf(bad_arch_path, "unknown_mamba_v9");
   auto unsupported = TransformerModel::load_from_gguf(bad_arch_path);
   assert(!unsupported.ok());
