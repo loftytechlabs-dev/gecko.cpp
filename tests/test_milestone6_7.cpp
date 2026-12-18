@@ -5,16 +5,24 @@
 #include "gecko/server.hpp"
 #include "gecko/sql_engine.hpp"
 
-#include <arpa/inet.h>
 #include <cassert>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <vector>
+
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <unistd.h>
-#include <vector>
+#endif
 
 namespace {
 
@@ -96,21 +104,33 @@ void write_test_qwen2(const std::string& path) {
 }
 
 std::string http_request(uint16_t port, const std::string& req) {
+#ifdef _WIN32
+  WSADATA wsa{};
+  assert(WSAStartup(MAKEWORD(2, 2), &wsa) == 0);
+  SOCKET fd = ::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+  assert(fd != INVALID_SOCKET);
+#else
   int fd = ::socket(AF_INET, SOCK_STREAM, 0);
   assert(fd >= 0);
+#endif
   sockaddr_in addr{};
   addr.sin_family = AF_INET;
   addr.sin_port = htons(port);
   inet_pton(AF_INET, "127.0.0.1", &addr.sin_addr);
   assert(::connect(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0);
-  assert(::send(fd, req.data(), req.size(), 0) == static_cast<ssize_t>(req.size()));
+  assert(::send(fd, req.data(), static_cast<int>(req.size()), 0) == static_cast<int>(req.size()));
   std::string resp;
   char buf[2048];
-  ssize_t n = 0;
-  while ((n = ::recv(fd, buf, sizeof(buf), 0)) > 0) {
+  int n = 0;
+  while ((n = ::recv(fd, buf, static_cast<int>(sizeof(buf)), 0)) > 0) {
     resp.append(buf, static_cast<size_t>(n));
   }
+#ifdef _WIN32
+  ::closesocket(fd);
+  WSACleanup();
+#else
   ::close(fd);
+#endif
   return resp;
 }
 
@@ -119,7 +139,7 @@ std::string http_request(uint16_t port, const std::string& req) {
 int main() {
   using namespace gecko;
 
-  const std::string model_path = "/tmp/gecko_m6_model.gguf";
+  const std::string model_path = (std::filesystem::temp_directory_path() / "gecko_m6_model.gguf").string();
   write_test_qwen2(model_path);
 
   // 1. C API end-to-end lifecycle & real inference
@@ -178,7 +198,7 @@ int main() {
   srv.stop();
 
   // 3. ModelManager SQLite registry & real SHA-256 verification
-  const std::string reg_dir = "/tmp/gecko_m6_registry";
+  const std::string reg_dir = (std::filesystem::temp_directory_path() / "gecko_m6_registry").string();
   {
     ModelManager mgr(reg_dir);
     auto sha = ModelManager::compute_sha256(model_path);
