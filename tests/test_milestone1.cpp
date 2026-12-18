@@ -5,6 +5,7 @@
 #include <cassert>
 #include <cmath>
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <vector>
@@ -51,16 +52,16 @@ int main() {
   }
 
   {
-    const std::string tmp_path = "/tmp/gecko_m1_mmap_test.bin";
+    const std::string tmp_path = (std::filesystem::temp_directory_path() / "gecko_m1_mmap_test.bin").string();
     {
       std::ofstream ofs(tmp_path, std::ios::binary);
       ofs << "GECKO_TEST_PAYLOAD";
     }
     auto mf = MappedFile::open(tmp_path);
     assert(mf.ok());
-    assert(mf.value()->size_bytes() == 17);
-    assert(mf.value()->in_bounds(0, 17));
-    assert(!mf.value()->in_bounds(10, 8));
+    assert(mf.value()->size_bytes() == 18);
+    assert(mf.value()->in_bounds(0, 18));
+    assert(!mf.value()->in_bounds(10, 9));
     std::remove(tmp_path.c_str());
   }
 

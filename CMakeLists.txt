@@ -182,6 +182,13 @@ if(GECKO_BUILD_TESTS)
   foreach(test_file ${GECKO_TEST_FILES})
     get_filename_component(test_name ${test_file} NAME_WE)
     add_executable(${test_name} ${test_file})
+    # The integration tests use assert() for checks with side effects. Keep
+    # those checks active when CI builds the Release configuration.
+    if(MSVC)
+      target_compile_options(${test_name} PRIVATE /UNDEBUG)
+    else()
+      target_compile_options(${test_name} PRIVATE -UNDEBUG)
+    endif()
     target_link_libraries(${test_name} PRIVATE gecko_static)
     if(TARGET gecko_http)
       target_link_libraries(${test_name} PRIVATE gecko_http)

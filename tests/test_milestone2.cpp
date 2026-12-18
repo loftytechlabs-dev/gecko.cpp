@@ -8,6 +8,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <vector>
@@ -101,7 +102,7 @@ int main() {
   }
 
   // 2. Construct a genuine valid GGUF v3 binary on disk & test mmap loader + corrupted detection
-  const std::string gguf_path = "/tmp/gecko_m2_test.gguf";
+  const std::string gguf_path = (std::filesystem::temp_directory_path() / "gecko_m2_test.gguf").string();
   {
     std::vector<uint8_t> buf;
     write_u32(buf, 0x46554747u);  // GGUF
@@ -148,7 +149,7 @@ int main() {
   assert(emb_vals[0] == 1.0f && emb_vals[7] == 8.0f);
 
   // Corrupted file test
-  const std::string bad_path = "/tmp/gecko_m2_bad.gguf";
+  const std::string bad_path = (std::filesystem::temp_directory_path() / "gecko_m2_bad.gguf").string();
   {
     std::ofstream ofs(bad_path, std::ios::binary);
     ofs << "BAD_MAGIC_BYTES_HERE";
