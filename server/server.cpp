@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <cstdlib>
 #include <cstring>
 #include <sstream>
@@ -438,6 +439,14 @@ void GeckoHttpServer::handle_client(int client_fd) {
       std::string dev = extract_json_str(body, "device");
       if (!dev.empty()) lo.device = dev;
       if (auto ctx = extract_json_num(body, "context_length")) lo.context_length = static_cast<int32_t>(*ctx);
+      if (auto threads = extract_json_num(body, "threads")) {
+        if (!std::isfinite(*threads) || *threads < 0 || *threads > 256 || std::floor(*threads) != *threads) {
+          send_json(client_fd, 400, "Bad Request", "{\"error\":\"threads must be an integer from 0 to 256\"}");
+          close_socket(client_fd);
+          return;
+        }
+        lo.threads = static_cast<int32_t>(*threads);
+      }
       Status st = engine_->load_model(mpath, lo);
       if (st.ok()) send_json(client_fd, 200, "OK", "{\"loaded\":true}");
       else send_json(client_fd, 500, "Error", "{\"error\":\"" + json_escape(st.message) + "\"}");

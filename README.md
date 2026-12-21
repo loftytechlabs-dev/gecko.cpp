@@ -18,6 +18,8 @@
   <img src="https://img.shields.io/badge/License-MIT-374151?style=flat-square" alt="MIT License" />
 </p>
 
+[![Gecko Cross-Platform CI](https://github.com/loftytechlabs-dev/gecko.cpp/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/loftytechlabs-dev/gecko.cpp/actions/workflows/build.yml)
+
 [Overview](#overview) · [Architecture](#architecture) · [Capabilities](#capabilities--hardware-matrix) · [Quick Start](#cli-quick-start) · [APIs & Bindings](#apis--language-bindings) · [Benchmarks](#verified-benchmarks--numerical-parity) · [Build](#building-from-source)
 
 </div>
@@ -34,8 +36,8 @@
 
 - **Zero External Inference Dependencies** — Tensor operations, GGUF v2/v3 parsing, BPE tokenization, dequantization, KV cache, attention, and samplers are independently implemented in C++20 and Objective-C++ / Metal.
 - **Zero-Copy GGUF Memory Mapping** — Validates headers, alignment, tensor offsets, and integer overflow bounds before mapping weights directly from disk without duplicating multi-gigabyte buffers.
-- **Unified Quantized Math** — Evaluates `F32`, `F16`, `BF16`, `Q8_0`, `Q4_0`, `Q4_1`, `Q4_K`, `Q5_K`, and `Q6_K` blocks directly in dot-product and Metal compute kernels rather than inflating whole models into FP32.
-- **No Silent Fallbacks, No Fake Telemetry** — Every token comes from model forward passes, and unsupported devices or architectures fail explicitly. All throughput, TTFT, RSS, and VRAM numbers come from live engine counters.
+- **Unified Quantized Math** — Evaluates `F32`, `F16`, `BF16`, `Q8_0`, `Q4_0`, `Q4_1`, `Q4_K`, `Q5_K`, and `Q6_K` blocks directly on CPU rather than inflating whole models into FP32. Metal projection kernels cover the formats listed in the capability table.
+- **Measured Fallbacks, No Fake Telemetry** — Every token comes from model forward passes. Unsupported GPU projection formats fall back to CPU and increment `cpu_fallback_ops`; unsupported devices and architectures fail explicitly. Throughput, TTFT, RSS, and VRAM numbers come from live engine counters.
 - **Safety-First SQL Intelligence (`gecko::sql`)** — Schema-aware table selection, SQL dialect prompting (`PostgreSQL`, `MySQL`, `SQLite`, `MSSQL`, `DuckDB`), and literal/comment-safe validation (`validate_sql`) isolate model generation from execution policy.
 
 ---
@@ -68,50 +70,67 @@
 
 | Capability / Backend | Status | Details |
 | :--- | :--- | :--- |
-| **CPU Reference + Thread Pool** | Verified | Portable scalar reference path + persistent worker pool across macOS, Linux, and Windows |
+| **CPU Reference + Thread Pool** | CI verified on macOS, Linux, Windows | Portable scalar path and persistent workers; `--threads N` selects the CPU worker count (0 = auto) |
 | **CPU SIMD (`AVX2` + `FMA` + `F16C` / `NEON`)** | Verified | Fused quantized dot-product kernels (`Q8_0`, `Q4_K`, `Q6_K`) + Apple Accelerate `cblas_sgemm` on macOS |
-| **Apple Metal GPU** | Verified | Native `.metal` kernels (`F32`, `F16`, `Q8_0`, `Q4_K`, `Q6_K`, `RMSNorm`, `SwiGLU`) with cached VRAM weight residency |
+| **Apple Metal GPU** | Benchmarked on Radeon Pro 5300M | Projection kernels for `F32`, `F16`, `Q8_0`, `Q4_K`, `Q6_K` with cached VRAM weight residency; `Q5_K` projections use reported CPU fallback |
 | **GGUF Architectures** | Verified | `Qwen2` / `Qwen2.5-Coder` (`0.5B`–`3B+`), `Llama` / `SmolLM2` (`135M+`), `Mistral` GQA topologies |
 | **NVIDIA CUDA & Vulkan** | Progressive | Native probes report exact device/driver availability without fake operational claims; compute shaders in progress |
+
+There are **no Radeon AI PRO R9700 results** yet. Gecko has no ROCm inference backend, and its Vulkan path does not execute model kernels. On an R9700 host, `--device auto` currently selects CPU inference; explicitly requesting an unavailable GPU backend fails.
 
 ---
 
 ## CLI Quick Start
 
-Once built, the `gecko` binary executes local inspection, streaming inference, benchmarking, and server hosting out of the box:
+Build the CLI, then download the model and quantization combinations used in our benchmarks. The [`hf` command](https://huggingface.co/docs/huggingface_hub/guides/cli) comes with `huggingface_hub`:
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release -j
+python3 -m pip install -U huggingface_hub
+mkdir -p models
+hf download Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF qwen2.5-coder-1.5b-instruct-q4_k_m.gguf --local-dir models
+hf download bartowski/SmolLM2-135M-Instruct-GGUF SmolLM2-135M-Instruct-Q8_0.gguf --local-dir models
+```
+
+The model files are hosted by [Qwen](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/blob/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf) and [bartowski](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/blob/main/SmolLM2-135M-Instruct-Q8_0.gguf). On Windows, the CLI binary is `build/Release/gecko.exe` with the default CMake generator.
+
+Once built, the `gecko` binary executes local inspection, streaming inference, benchmarking, and server hosting:
 
 ```bash
 # Detect CPU cores, SIMD ISA (AVX2/NEON), RAM, and Metal VRAM
 ./build/gecko hardware
 
 # Inspect GGUF metadata, tensor layout, quantization mix, and memory estimate
-./build/gecko model inspect ./Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf
+./build/gecko model inspect ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 
 # Execute local single-turn inference on Metal GPU or CPU
-./build/gecko run ./Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf \
+./build/gecko run ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf \
   --prompt "Write a PostgreSQL query finding top 5 customers by spend." \
-  --device metal \
+  --device cpu --threads 8 \
   --max-tokens 256 \
   --temp 0.0
 
 # Interactive multi-turn terminal chat (maintains session KV cache)
-./build/gecko chat ./Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf --device auto
+./build/gecko chat ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf --device auto --threads 8
 
 # Inspect exact token IDs or compare top-k / raw FP32 logits between CPU and Metal
-./build/gecko tokenize ./model.gguf --prompt "SELECT * FROM orders;"
-./build/gecko logits ./model.gguf --prompt "SELECT" --device metal --top-k 10
+./build/gecko tokenize ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf --prompt "SELECT * FROM orders;"
+./build/gecko logits ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf --prompt "SELECT" --device cpu --top-k 10
 
 # Measure real prefill & decode throughput
-./build/gecko benchmark ./Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf --device cpu --tokens 32
+./build/gecko benchmark ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf --device cpu --threads 8 --tokens 32
 ```
+
+`--threads 0` (default) uses up to 12 logical cores; explicit values from 1 to 256 are supported. On an 8-core machine, compare `--threads 4`, `8`, and `12` with the same model and prompt. The best setting depends on CPU topology and memory bandwidth; Metal projection kernels do not use this CPU setting.
 
 ### Local OpenAI-Compatible & Native HTTP Server
 
 ```bash
-./build/gecko serve ./Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf \
+./build/gecko serve ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf \
   --host 127.0.0.1 \
   --port 8080 \
-  --device auto
+  --device auto --threads 8
 ```
 
 Supported endpoints on `127.0.0.1:8080` (binds localhost by default):
@@ -158,7 +177,7 @@ int main(void) {
     .gpu_layers = -1,
     .use_simd = 1
   };
-  if (gecko_load_model("./model.gguf", &load_opts) == GECKO_OK) {
+  if (gecko_load_model("./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf", &load_opts) == GECKO_OK) {
     char session_id[64] = {0};
     gecko_create_session(NULL, session_id, sizeof(session_id));
 
@@ -193,9 +212,10 @@ gecko.init();
 const hw = gecko.detectHardware();
 console.log(hw.recommendedBackend, hw.metalAvailable ? hw.metalName : hw.cpuBrand);
 
-gecko.loadModel('./Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf', {
+gecko.loadModel('./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf', {
   device: 'auto',
   contextLength: 4096,
+  threads: 8,
   useSimd: true,
 });
 
@@ -222,7 +242,7 @@ rt = GeckoRuntime()
 hw = rt.detect_hardware()
 print(f"CPU={hw.cpu_brand.decode()} | Recommended={hw.recommended_backend.decode()}")
 
-rt.load_model("./model.gguf", device="auto", context_length=4096)
+rt.load_model("./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf", device="auto", context_length=4096, threads=8)
 sid = rt.create_session()
 print(rt.generate(sid, "Explain B-Tree indexes in two sentences.", max_tokens=96, temperature=0.0))
 rt.shutdown()
@@ -240,14 +260,16 @@ All numbers below are reproducible measurements recorded in [`GECKO_VALIDATION_R
 
 ### Real GGUF Model Throughput
 
-| Model | Quant | Backend | Prompt Prefill (Median) | Token Decode (Median) | Context |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| **SmolLM2-135M-Instruct** | `Q8_0` | CPU AVX2 + FMA | **275.59 tok/s** | **72.66 tok/s** | 2,048 |
-| **SmolLM2-135M-Instruct** | `Q8_0` | Metal (Radeon Pro 5300M) | 81.53 tok/s | 17.54 tok/s | 2,048 |
-| **Qwen2.5-Coder-1.5B-Instruct** | `Q4_K_M` | CPU AVX2 + FMA | 20.00 tok/s | **11.87 tok/s** | 4,096 |
-| **Qwen2.5-Coder-1.5B-Instruct** | `Q4_K_M` | Metal (Radeon Pro 5300M) | **20.45 tok/s** | 9.46 tok/s | 4,096 |
+| Model | Backend | gecko prefill | llama.cpp prefill | gecko decode | llama.cpp decode |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| SmolLM2-135M-Instruct `Q8_0` | CPU | 275.59 | 203.79 | 72.66 | 111.76 |
+| SmolLM2-135M-Instruct `Q8_0` | Metal | 81.53 | 245.89 | 17.54 | 112.83 |
+| Qwen2.5-Coder-1.5B-Instruct `Q4_K_M` | CPU | 20.00 | 62.59 | 11.87 | 17.74 |
+| Qwen2.5-Coder-1.5B-Instruct `Q4_K_M` | Metal | 20.45 | 79.97 | 9.46 | 16.74 |
 
-> **Hardware Residency:** On `Qwen2.5-Coder 1.5B Q4_K_M`, Metal caches **934.4 MB** directly in VRAM and executes **20,488 / 20,488** linear projection operations on GPU across a 32-token trace with `0` CPU linear fallbacks. *(On discrete mid-range GPUs with higher per-dispatch PCIe latency on small single-token GEMVs, CPU AVX2 decode wins on raw latency while Apple Silicon unified memory eliminates transfer overhead.)*
+All rates are tokens per second on the same Intel i7-9750H host and GGUF files. Gecko medians come from three warmed HTTP server runs; llama.cpp values come from `llama-bench -p 32 -n 32 -r 3`. The harnesses differ, so treat this as a directional comparison. Gecko CPU decode is 65% of llama.cpp for SmolLM2 and 67% for Qwen; Qwen prefill is 32%. Metal trails further on this discrete PCIe GPU. The current bottlenecks are per-layer GPU synchronization and CPU prefill efficiency; next work is fused dispatch, fewer transfers, and kernel/parallelism profiling. These numbers predate configurable `--threads` and are not a claim about its speedup.
+
+> **Hardware Residency:** On `Qwen2.5-Coder 1.5B Q4_K_M`, Metal caches **934.4 MB** directly in VRAM and executes **20,488 / 20,488** linear projection operations on GPU across a 32-token trace with `0` CPU linear fallbacks. On the measured Radeon Pro 5300M, CPU AVX2 decode is faster than Metal; Apple Silicon performance has not been established by these measurements.
 
 ### Numerical Correctness, Stability & SQL Evaluation
 
@@ -310,10 +332,10 @@ ctest --test-dir build-asan --output-on-failure
 ./build/gecko-bench [model.gguf] [--device auto|cpu|metal]
 
 # Automated SQL execution accuracy suite
-python3 benchmarks/sql_eval.py --model ./Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf
+python3 benchmarks/sql_eval.py --model ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 
 # Cross-check tokenization and greedy logits against an external reference binary
-python3 benchmarks/ref_compare.py --model ./Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf
+python3 benchmarks/ref_compare.py --model ./models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 ```
 
 ---

@@ -314,5 +314,28 @@ int main() {
     }
   }
 
+  // Explicit counts must preserve results while exercising the parallel path,
+  // including a request larger than the default 12-worker pool.
+  {
+    constexpr int64_t K = 256, N = 512;
+    std::vector<float> weights(N * K), input(K);
+    for (size_t i = 0; i < weights.size(); ++i) weights[i] = std::sin(static_cast<float>(i) * 0.01f);
+    for (size_t i = 0; i < input.size(); ++i) input[i] = std::cos(static_cast<float>(i) * 0.02f);
+    auto x = Tensor::from_f32({K}, input).value();
+    auto w = Tensor::zeros({N, K}, DType::Q8_0).value();
+    const size_t row_bytes = tensor_nbytes(DType::Q8_0, K);
+    for (int64_t n = 0; n < N; ++n) {
+      check(quant::quantize_row_q8_0(weights.data() + n * K, w.raw_data() + n * row_bytes, K).ok(),
+            "thread_count_quantize_row");
+    }
+    const auto serial = quant::quantized_matmul(x, w, nullptr, 1, true).value().to_f32_vector().value();
+    const auto four = quant::quantized_matmul(x, w, nullptr, 4, true).value().to_f32_vector().value();
+    check(max_abs_diff(serial, four) < 1e-5f, "four_thread_matmul_parity");
+    for (int attempt = 0; attempt < 8; ++attempt) {
+      const auto sixteen = quant::quantized_matmul(x, w, nullptr, 16, true).value().to_f32_vector().value();
+      check(max_abs_diff(serial, sixteen) < 1e-5f, "sixteen_thread_matmul_parity");
+    }
+  }
+
   return g_failures == 0 ? 0 : 1;
 }

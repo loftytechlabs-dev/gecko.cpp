@@ -77,9 +77,7 @@ public:
   PersistentThreadPool() {
     unsigned int hw = std::thread::hardware_concurrency();
     size_t n = hw > 1 ? std::min<size_t>(hw, 12) : 1;
-    for (size_t i = 0; i < n; ++i) {
-      workers_.emplace_back([this]() { worker_loop(); });
-    }
+    ensure_workers(n);
   }
   ~PersistentThreadPool() {
     {
@@ -92,18 +90,34 @@ public:
     }
   }
 
-  size_t size() const noexcept { return workers_.size(); }
+  size_t size() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return workers_.size();
+  }
+
+  void ensure_workers(size_t requested) {
+    const size_t target = std::min<size_t>(requested, 256);
+    std::lock_guard<std::mutex> lock(mutex_);
+    while (workers_.size() < target) {
+      workers_.emplace_back([this]() { worker_loop(); });
+    }
+  }
 
   void parallel_for(int64_t total, int chunks, const std::function<void(int64_t, int64_t)>& fn) {
-    if (chunks <= 1 || workers_.size() <= 1 || total <= 1) {
+    if (chunks <= 1 || total <= 1) {
       fn(0, total);
       return;
     }
-    int active = std::min<int>(chunks, static_cast<int>(workers_.size()));
+    ensure_workers(static_cast<size_t>(chunks));
+    int active = std::min<int>(chunks, static_cast<int>(size()));
     active = static_cast<int>(std::min<int64_t>(active, total));
+    if (active <= 1) {
+      fn(0, total);
+      return;
+    }
     int64_t step = (total + active - 1) / active;
 
-    std::atomic<int> remaining{active};
+    int remaining = active;
     std::mutex done_mtx;
     std::condition_variable done_cv;
 
@@ -114,9 +128,12 @@ public:
         int64_t e = std::min(total, s + step);
         tasks_.push([&, s, e]() {
           if (s < e) fn(s, e);
-          if (remaining.fetch_sub(1, std::memory_order_acq_rel) == 1) {
+          {
             std::lock_guard<std::mutex> dl(done_mtx);
-            done_cv.notify_one();
+            --remaining;
+            if (remaining == 0) {
+              done_cv.notify_one();
+            }
           }
         });
       }
@@ -124,7 +141,7 @@ public:
     cv_.notify_all();
 
     std::unique_lock<std::mutex> dl(done_mtx);
-    done_cv.wait(dl, [&]() { return remaining.load(std::memory_order_acquire) == 0; });
+    done_cv.wait(dl, [&]() { return remaining == 0; });
   }
 
 private:
@@ -144,7 +161,7 @@ private:
 
   std::vector<std::thread> workers_;
   std::queue<std::function<void()>> tasks_;
-  std::mutex mutex_;
+  mutable std::mutex mutex_;
   std::condition_variable cv_;
   bool stop_ = false;
 };

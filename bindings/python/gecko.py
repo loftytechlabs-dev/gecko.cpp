@@ -135,9 +135,10 @@ class GeckoRuntime:
             raise RuntimeError(self._last_error())
         return rep
 
-    def load_model(self, gguf_path: str, device: str = "auto", context_length: int = 4096) -> None:
+    def load_model(self, gguf_path: str, device: str = "auto", context_length: int = 4096,
+                   threads: int = 0) -> None:
         opts = GeckoLoadOptions(device=device.encode("utf-8"), context_length=context_length,
-                               threads=0, gpu_layers=-1, use_simd=1)
+                               threads=threads, gpu_layers=-1, use_simd=1)
         if self._lib.gecko_load_model(gguf_path.encode("utf-8"), ctypes.byref(opts)) != 0:
             raise RuntimeError(self._last_error())
 

@@ -5,6 +5,9 @@
 namespace gecko {
 
 Status GenerationEngine::load_model(const std::string& gguf_path, const LoadOptions& opts) {
+  if (opts.threads < 0 || opts.threads > 256) {
+    return Status::Error(ErrorCode::InvalidArgument, "threads must be between 0 (auto) and 256");
+  }
   const double t0 = now_ms();
   auto gf_res = GgufFile::open(gguf_path);
   if (!gf_res) return gf_res.status();
