@@ -62,9 +62,12 @@ def wait_ok(url: str) -> None:
     raise RuntimeError(f"Server did not become healthy at {url}")
 
 
-def bench_llama_cli(llama_bench_bin: str, model_path: str, ng_layers: int) -> Dict[str, Any]:
+def bench_llama_cli(llama_bench_bin: str, model_path: str, ng_layers: int, threads: int = 0) -> Dict[str, Any]:
+    command = [llama_bench_bin, "-m", model_path, "-p", "32", "-n", "32", "-ngl", str(ng_layers), "-r", "3", "-o", "json"]
+    if threads > 0:
+        command.extend(["-t", str(threads)])
     proc = subprocess.run(
-        [llama_bench_bin, "-m", model_path, "-p", "32", "-n", "32", "-ngl", str(ng_layers), "-r", "3", "-o", "json"],
+        command,
         capture_output=True,
         text=True,
         check=False,
@@ -83,10 +86,12 @@ def bench_llama_cli(llama_bench_bin: str, model_path: str, ng_layers: int) -> Di
         return {"error": str(exc)}
 
 
-def bench_gecko_model(gecko_bin: str, model_path: str, device: str, port: int, runs: int = 3) -> Dict[str, Any]:
+def bench_gecko_model(gecko_bin: str, model_path: str, device: str, port: int, runs: int = 3,
+                      threads: int = 0) -> Dict[str, Any]:
     url = f"http://127.0.0.1:{port}"
     srv = subprocess.Popen(
-        [gecko_bin, "serve", model_path, "--host", "127.0.0.1", "--port", str(port), "--device", device],
+        [gecko_bin, "serve", model_path, "--host", "127.0.0.1", "--port", str(port), "--device", device,
+         "--threads", str(threads)],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -232,29 +237,33 @@ def test_real_model_capabilities(gecko_bin: str, smol_path: str, qwen_path: str)
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--gecko", default="/Users/akhilesh/Documents/antigravity/gecko/build/gecko")
-    parser.add_argument("--llama-bench", default="/usr/local/bin/llama-bench")
-    parser.add_argument("--smol", default="~/.geckoql/models/SmolLM2-135M-Instruct-Q8_0.gguf")
-    parser.add_argument("--qwen", default="~/.geckoql/models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf")
-    parser.add_argument("--out-json", default="/Users/akhilesh/Documents/antigravity/gecko/benchmarks/results/real_bench.json")
-    parser.add_argument("--out-csv", default="/Users/akhilesh/Documents/antigravity/gecko/benchmarks/results/real_bench.csv")
+    repo_root = Path(__file__).resolve().parents[1]
+    parser.add_argument("--gecko", default=str(repo_root / "build" / "gecko"))
+    parser.add_argument("--llama-bench", default="llama-bench")
+    parser.add_argument("--smol", default=str(repo_root / "models/SmolLM2-135M-Instruct-Q8_0.gguf"))
+    parser.add_argument("--qwen", default=str(repo_root / "models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"))
+    parser.add_argument("--out-json", default=str(repo_root / "benchmarks/results/real_bench.json"))
+    parser.add_argument("--out-csv", default=str(repo_root / "benchmarks/results/real_bench.csv"))
+    parser.add_argument("--threads", type=int, default=0, help="CPU threads for both engines (0 uses each engine's default)")
     args = parser.parse_args()
+    if not 0 <= args.threads <= 256:
+        parser.error("--threads must be between 0 and 256")
 
     smol = os.path.expanduser(args.smol)
     qwen = os.path.expanduser(args.qwen)
 
     perf_rows = [
-        {"engine": "gecko", **bench_gecko_model(args.gecko, smol, "cpu", 18130, runs=3)},
-        {"engine": "gecko", **bench_gecko_model(args.gecko, smol, "metal", 18131, runs=3)},
-        {"engine": "gecko", **bench_gecko_model(args.gecko, qwen, "cpu", 18132, runs=3)},
-        {"engine": "gecko", **bench_gecko_model(args.gecko, qwen, "metal", 18133, runs=3)},
+        {"engine": "gecko", "threads": args.threads, **bench_gecko_model(args.gecko, smol, "cpu", 18130, runs=3, threads=args.threads)},
+        {"engine": "gecko", "threads": args.threads, **bench_gecko_model(args.gecko, smol, "metal", 18131, runs=3, threads=args.threads)},
+        {"engine": "gecko", "threads": args.threads, **bench_gecko_model(args.gecko, qwen, "cpu", 18132, runs=3, threads=args.threads)},
+        {"engine": "gecko", "threads": args.threads, **bench_gecko_model(args.gecko, qwen, "metal", 18133, runs=3, threads=args.threads)},
     ]
 
     llama_baselines = [
-        {"engine": "llama.cpp", "model": os.path.basename(smol), "device": "cpu", **bench_llama_cli(args.llama_bench, smol, 0)},
-        {"engine": "llama.cpp", "model": os.path.basename(smol), "device": "metal", **bench_llama_cli(args.llama_bench, smol, 99)},
-        {"engine": "llama.cpp", "model": os.path.basename(qwen), "device": "cpu", **bench_llama_cli(args.llama_bench, qwen, 0)},
-        {"engine": "llama.cpp", "model": os.path.basename(qwen), "device": "metal", **bench_llama_cli(args.llama_bench, qwen, 99)},
+        {"engine": "llama.cpp", "model": os.path.basename(smol), "device": "cpu", "threads": args.threads, **bench_llama_cli(args.llama_bench, smol, 0, args.threads)},
+        {"engine": "llama.cpp", "model": os.path.basename(smol), "device": "metal", "threads": args.threads, **bench_llama_cli(args.llama_bench, smol, 99, args.threads)},
+        {"engine": "llama.cpp", "model": os.path.basename(qwen), "device": "cpu", "threads": args.threads, **bench_llama_cli(args.llama_bench, qwen, 0, args.threads)},
+        {"engine": "llama.cpp", "model": os.path.basename(qwen), "device": "metal", "threads": args.threads, **bench_llama_cli(args.llama_bench, qwen, 99, args.threads)},
     ]
 
     cap_checks = test_real_model_capabilities(args.gecko, smol, qwen)
@@ -270,11 +279,11 @@ def main() -> None:
 
     with open(args.out_csv, "w", newline="", encoding="utf-8") as cf:
         w = csv.writer(cf)
-        w.writerow(["engine", "model", "device", "prefill_median_tps", "decode_median_tps", "ttft_median_ms", "load_ms", "rss_mb", "gpu_cached_mb"])
+        w.writerow(["engine", "model", "device", "threads", "prefill_median_tps", "decode_median_tps", "ttft_median_ms", "load_ms", "rss_mb", "gpu_cached_mb"])
         for r in perf_rows:
-            w.writerow(["gecko", r["model"], r["device"], r["prefill_tps"]["median"], r["decode_tps"]["median"], r["ttft_ms"]["median"], r["model_load_ms"], r["rss_mb"], r["gpu_cached_weight_mb"]])
+            w.writerow(["gecko", r["model"], r["device"], r["threads"], r["prefill_tps"]["median"], r["decode_tps"]["median"], r["ttft_ms"]["median"], r["model_load_ms"], r["rss_mb"], r["gpu_cached_weight_mb"]])
         for lb in llama_baselines:
-            w.writerow(["llama.cpp", lb["model"], lb["device"], lb.get("prefill_tps", 0), lb.get("decode_tps", 0), "", "", "", ""])
+            w.writerow(["llama.cpp", lb["model"], lb["device"], lb["threads"], lb.get("prefill_tps", 0), lb.get("decode_tps", 0), "", "", "", ""])
 
     print(json.dumps(out, indent=2))
 

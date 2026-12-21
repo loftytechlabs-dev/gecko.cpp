@@ -189,6 +189,11 @@ int main() {
   assert(h_resp.find("200 OK") != std::string::npos);
   assert(h_resp.find("\"modelLoaded\":true") != std::string::npos);
 
+  const std::string invalid_load = "{\"path\":\"missing.gguf\",\"threads\":-1}";
+  std::string invalid_req = "POST /gecko/models/load HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: " +
+                            std::to_string(invalid_load.size()) + "\r\nConnection: close\r\n\r\n" + invalid_load;
+  assert(http_request(port, invalid_req).find("400 Bad Request") != std::string::npos);
+
   std::string body = "{\"messages\":[{\"role\":\"user\",\"content\":\"SELECT\"}],\"max_tokens\":3,\"temperature\":0}";
   std::string chat_req = "POST /v1/chat/completions HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: " +
                          std::to_string(body.size()) + "\r\nConnection: close\r\n\r\n" + body;

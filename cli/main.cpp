@@ -8,12 +8,14 @@
 #include <atomic>
 #include <cmath>
 #include <csignal>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <memory>
 #include <numeric>
+#include <optional>
 #include <string>
 #include <thread>
 #include <vector>
@@ -69,17 +71,24 @@ void on_sigint(int) {
   g_stop_server.store(true);
 }
 
+std::optional<int32_t> parse_threads(const char* value) {
+  char* end = nullptr;
+  const long parsed = std::strtol(value, &end, 10);
+  if (end == value || *end != '\0' || parsed < 0 || parsed > 256) return std::nullopt;
+  return static_cast<int32_t>(parsed);
+}
+
 void print_usage() {
   std::cout << "Gecko CLI — Native C++20 AI Inference Engine (LoftyTech Labs)\n"
             << "Usage:\n"
             << "  gecko hardware\n"
             << "  gecko model inspect <model.gguf>\n"
-            << "  gecko run <model.gguf> --prompt \"...\" [--device auto|cpu|metal] [--max-tokens 256] [--temp 0.0]\n"
+            << "  gecko run <model.gguf> --prompt \"...\" [--device auto|cpu|metal] [--threads 0|N] [--max-tokens 256] [--temp 0.0]\n"
             << "  gecko tokenize <model.gguf> --prompt \"...\"\n"
             << "  gecko logits <model.gguf> --prompt \"...\" [--device cpu|metal] [--top-k 10] [--dump-f32 path]\n"
-            << "  gecko chat <model.gguf> [--device auto|cpu|metal]\n"
-            << "  gecko benchmark <model.gguf> [--device auto|cpu|metal] [--tokens 32]\n"
-            << "  gecko serve [model.gguf] [--host 127.0.0.1] [--port 8080] [--device auto|cpu|metal]\n";
+            << "  gecko chat <model.gguf> [--device auto|cpu|metal] [--threads 0|N]\n"
+            << "  gecko benchmark <model.gguf> [--device auto|cpu|metal] [--threads 0|N] [--tokens 32]\n"
+            << "  gecko serve [model.gguf] [--host 127.0.0.1] [--port 8080] [--device auto|cpu|metal] [--threads 0|N]\n";
 }
 
 }  // namespace
@@ -141,6 +150,7 @@ int main(int argc, char** argv) {
     std::string model_path = argv[2];
     std::string prompt = "SELECT 1;";
     std::string device = "auto";
+    int32_t threads = 0;
     int32_t max_tokens = 256;
     float temp = 0.0f;
     float repeat_penalty = 1.0f;
@@ -149,6 +159,11 @@ int main(int argc, char** argv) {
       std::string arg = argv[i];
       if (arg == "--prompt" && i + 1 < argc) prompt = argv[++i];
       else if (arg == "--device" && i + 1 < argc) device = argv[++i];
+      else if (arg == "--threads") {
+        auto value = i + 1 < argc ? parse_threads(argv[++i]) : std::nullopt;
+        if (!value) { std::cerr << "--threads must be an integer from 0 to 256\n"; return 1; }
+        threads = *value;
+      }
       else if (arg == "--max-tokens" && i + 1 < argc) max_tokens = std::stoi(argv[++i]);
       else if (arg == "--temp" && i + 1 < argc) temp = std::stof(argv[++i]);
       else if (arg == "--repeat-penalty" && i + 1 < argc) repeat_penalty = std::stof(argv[++i]);
@@ -157,6 +172,7 @@ int main(int argc, char** argv) {
     GenerationEngine engine;
     LoadOptions lo;
     lo.device = device;
+    lo.threads = threads;
     Status st = engine.load_model(model_path, lo);
     if (!st.ok()) {
       std::cerr << "Load failed: " << st.message << "\n";
@@ -315,11 +331,17 @@ int main(int argc, char** argv) {
   if (cmd == "chat" && argc >= 3) {
     std::string model_path = argv[2];
     std::string device = "auto";
+    int32_t threads = 0;
     for (int i = 3; i < argc; ++i) {
       if (std::string(argv[i]) == "--device" && i + 1 < argc) device = argv[++i];
+      else if (std::string(argv[i]) == "--threads") {
+        auto value = i + 1 < argc ? parse_threads(argv[++i]) : std::nullopt;
+        if (!value) { std::cerr << "--threads must be an integer from 0 to 256\n"; return 1; }
+        threads = *value;
+      }
     }
     GenerationEngine engine;
-    Status st = engine.load_model(model_path, LoadOptions{.device = device});
+    Status st = engine.load_model(model_path, LoadOptions{.device = device, .threads = threads});
     if (!st.ok()) {
       std::cerr << "Load failed: " << st.message << "\n";
       return 1;
@@ -345,14 +367,20 @@ int main(int argc, char** argv) {
   if (cmd == "benchmark" && argc >= 3) {
     std::string model_path = argv[2];
     std::string device = "auto";
+    int32_t threads = 0;
     int32_t gen_tokens = 32;
     for (int i = 3; i < argc; ++i) {
       std::string arg = argv[i];
       if (arg == "--device" && i + 1 < argc) device = argv[++i];
+      else if (arg == "--threads") {
+        auto value = i + 1 < argc ? parse_threads(argv[++i]) : std::nullopt;
+        if (!value) { std::cerr << "--threads must be an integer from 0 to 256\n"; return 1; }
+        threads = *value;
+      }
       else if (arg == "--tokens" && i + 1 < argc) gen_tokens = std::stoi(argv[++i]);
     }
     GenerationEngine engine;
-    Status st = engine.load_model(model_path, LoadOptions{.device = device});
+    Status st = engine.load_model(model_path, LoadOptions{.device = device, .threads = threads});
     if (!st.ok()) {
       std::cerr << "Benchmark load failed: " << st.message << "\n";
       return 1;
@@ -368,6 +396,7 @@ int main(int argc, char** argv) {
     const auto m = engine.metrics();
     std::cout << "{\n"
               << "  \"device_backend\": \"" << m.device_backend << "\",\n"
+              << "  \"threads\": " << threads << ",\n"
               << "  \"model_load_ms\": " << m.model_load_ms << ",\n"
               << "  \"prompt_tokens\": " << s.prompt_tokens << ",\n"
               << "  \"generated_tokens\": " << s.generated_tokens << ",\n"
@@ -389,15 +418,21 @@ int main(int argc, char** argv) {
     std::string host = "127.0.0.1";
     uint16_t port = 8080;
     std::string device = "auto";
+    int32_t threads = 0;
     for (int i = 2; i < argc; ++i) {
       std::string arg = argv[i];
       if (arg == "--host" && i + 1 < argc) host = argv[++i];
       else if (arg == "--port" && i + 1 < argc) port = static_cast<uint16_t>(std::stoi(argv[++i]));
       else if (arg == "--device" && i + 1 < argc) device = argv[++i];
+      else if (arg == "--threads") {
+        auto value = i + 1 < argc ? parse_threads(argv[++i]) : std::nullopt;
+        if (!value) { std::cerr << "--threads must be an integer from 0 to 256\n"; return 1; }
+        threads = *value;
+      }
       else if (arg.rfind("--", 0) != 0 && model_path.empty()) model_path = arg;
     }
     if (!model_path.empty()) {
-      Status st = engine->load_model(model_path, LoadOptions{.device = device});
+      Status st = engine->load_model(model_path, LoadOptions{.device = device, .threads = threads});
       if (!st.ok()) {
         std::cerr << "Failed to load model: " << st.message << "\n";
         return 1;
