@@ -820,15 +820,24 @@ Expected<Tensor> quantized_matmul(const Tensor& x_f32, const Tensor& weight,
     return Status::Error(ErrorCode::ShapeMismatch, "Bias length mismatch with N");
   }
 
-  Tensor xc = x_f32.is_contiguous() ? x_f32 : x_f32.contiguous().value();
+  auto xc = x_f32.is_contiguous() ? Expected<Tensor>(x_f32) : x_f32.contiguous();
+  if (!xc) return xc;
+  auto wc = weight.is_contiguous() ? Expected<Tensor>(weight) : weight.contiguous();
+  if (!wc) return wc;
+  Tensor bc;
+  if (bias_f32) {
+    auto bias = bias_f32->is_contiguous() ? Expected<Tensor>(*bias_f32) : bias_f32->contiguous();
+    if (!bias) return bias;
+    bc = std::move(bias).value();
+  }
   auto out_res = Tensor::zeros(is_1d ? std::vector<int64_t>{N} : std::vector<int64_t>{M, N}, DType::F32);
   if (!out_res) return out_res;
   Tensor out = std::move(out_res).value();
 
-  const float* px = xc.data_as<float>();
+  const float* px = xc.value().data_as<float>();
   float* po = out.data_as<float>();
-  const float* pb = bias_f32 ? bias_f32->data_as<float>() : nullptr;
-  const uint8_t* pw = weight.raw_data();
+  const float* pb = bias_f32 ? bc.data_as<float>() : nullptr;
+  const uint8_t* pw = wc.value().raw_data();
   const size_t row_bytes = tensor_nbytes(weight.dtype(), K);
 
   auto& pool = get_pool();

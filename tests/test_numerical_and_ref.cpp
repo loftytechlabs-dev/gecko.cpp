@@ -314,6 +314,19 @@ int main() {
     }
   }
 
+  // Scalar weight and bias views must follow their logical strides.
+  {
+    auto x = Tensor::from_f32({2}, {1, 2}).value();
+    auto weight = Tensor::from_f32({2, 3}, {1, 2, 3, 4, 5, 6}).value().transpose(0, 1).value();
+    auto bias = Tensor::from_f32({3, 2}, {10, 999, 20, 999, 30, 999}).value().slice(1, 0, 1).value();
+    check(!weight.is_contiguous() && !bias.is_contiguous(), "matmul_strided_fixture");
+    auto plain = quant::quantized_matmul(x, weight, nullptr, 1, false).value().to_f32_vector().value();
+    check(plain == std::vector<float>{9, 12, 15}, "matmul_transposed_weight");
+    auto contiguous_weight = weight.contiguous().value();
+    auto biased = quant::quantized_matmul(x, contiguous_weight, &bias, 1, false).value().to_f32_vector().value();
+    check(biased == std::vector<float>{19, 32, 45}, "matmul_strided_bias");
+  }
+
   // Explicit counts must preserve results while exercising the parallel path,
   // including a request larger than the default 12-worker pool.
   {
